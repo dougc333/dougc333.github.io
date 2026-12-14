@@ -1,14 +1,20 @@
 ---
 layout: page
 title: "Data Pipeline Part 1: Setting Up crawl_dir"
-description: Building an immutable, SHA-256 content-addressed directory structure with strict promotion gates for downstream RAG, MCP, and evaluation apps
+description: Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps
 img: assets/img/datapipeline/part1_cover_architecture.png
 importance: 1
 category: data pipelines
 math: true
-toc:
-  sidebar: left
+
 ---
+Building an immutable batch, SHA-256 content-addressed directory structure with strict promotion gates for downstream RAG, MCP, and evaluation apps
+
+An immutable batch (or immutable run) is a processing run whose outputs are write-once and never overwritten or edited in place.
+
+
+
+
 
 **Source Repository:** [github.com/dougc333/geha](https://github.com/dougc333/geha) (`crawl_dir/`)
 
@@ -16,7 +22,9 @@ toc:
 
 ## Why Directory Structure Comes First
 
-When seven different apps—chunking benchmarks, dental & benefits chatbots, BM25/vector search indexes, an MCP server, and cloud RAG pipelines—all consume the same PDFs, ad-hoc folders (`downloads/`, `output/`, `tmp/`) break fast:
+With multiple consumers, apps—chunking benchmarks, dental & benefits chatbots, BM25/vector search indexes, an MCP server, and cloud RAG pipelines—all consume the same PDFs, ad-hoc folders (downloads/, output/, tmp/) become:
+
+(`downloads/`, `output/`, `tmp/`) unmanageable. This provides a central repository to add additional features like audit trails:
 
 - Re-running OCR overwrites earlier outputs and destroys provenance.
 - Partially extracted or unverified tables silently leak into production vector indexes.
@@ -151,6 +159,8 @@ The single most important rule in `crawl_dir` is **zero auto-promotion**:
 
 - **`reviewed/` (Production Gold Layer):** Only `promote_run.py` can write here, and only after verifying `qc-report.json` (`status == "passed"`, `structural_errors == []`), confirming every page has `status` in `{"matched", "passed"}` with integer `final_error_count == 0`, and checking that every `final_html` and `final_markdown` file exists on disk.
 - **`verified/` (Legacy Evidence, 820 files):** Retains earlier verification evidence honestly categorized by scope (across the 54 core PDFs: **1** completely page-verified PDF, **31** table-only vision-verified policies, **1** text/reading-order verified 132-page brochure, and **21** pending). Keeping partial evidence in `verified/` prevents unverified layouts from masquerading as gold production data.
+
+- ** `React UI human review vs LLM as Judge` ** For larger corpus sizes, LLM as judge is cost effective if using low cost open wieght model or open weight model running on rented GPU. Spp GPU section for benchmark results. LLM as Judge cannot be run straight out of box. It has to be calibrated and constantly tuned. 
 
 {% include figure.liquid path="assets/img/datapipeline/part1_reviewed_verified.png" title="reviewed/ gold promotion gate vs verified/ legacy evidence" class="img-fluid rounded z-depth-1" zoomable=true %}
 <div class="caption">

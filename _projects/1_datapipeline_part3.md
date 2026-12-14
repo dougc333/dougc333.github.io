@@ -2,7 +2,7 @@
 layout: page
 title: "Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, Forms, and Figures"
 description: Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts
-img: assets/img/2.png
+img: assets/img/datapipeline/part3_cover.png
 importance: 3
 category: data pipelines
 math: true
