@@ -12,8 +12,32 @@ toc:
 
 
 
+LLM As judge coputer use: 
 
 
+
+
+Replacing with harness and spec file: 
+
+Adds coverage_policy_kit/judge/:
+
+judge_harness.py: judges every page of every coverage-policy PDF, then approves or unapproves pages through the inspector API (the same endpoints the UI buttons call). Dry run by default; --apply changes approvals.
+judge_spec.json: thresholds and per-page overrides, each with a reason.
+How a page is judged: Docling and the extractor must agree on the table count, and for native pages the table cell text must match the PDF region words (recall and precision >= 0.97). Pages with no table in both tools pass as no_tables. Anything else is left unresolved unless the spec overrides it. A document with any rejected page is rejected; otherwise it is approved only if no page is unresolved.
+
+Result on the current corpus: 258 pages, 35 documents, about 68 s. 34 documents approve, 1 rejects (infertility-services-20261231: empty or wrong tables on pages 22-30). --apply made 0 changes because the approvals already matched.
+
+
+Rejected: 
+
+
+
+Seven pages were rejected, all in geha-coverage-policy-infertility-services-20261231. That is the only rejected document, and it has 50 pages.
+
+Page	Verdict	Why
+22, 24, 27, 28, 29	rejected	The extracted table has a header row and 0 data rows
+26, 30	rejected	The table shows rows from other pages
+1, 31	unresolved	Docling sees a table the extractor missed
 
 
 

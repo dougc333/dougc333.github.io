@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Data Pipeline Part 1: Setting Up crawl_dir"
-description: Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps
+title: "Data Pipeline Part 1: Immutable dirs and Promotion gates. "
+description: Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps. This prevents lost runs, forces all runs to be saved for experiment result persistence. Promotion gates after human review in a React App. This makes the pdf processing reliable and verifies the data drift. 
 img: assets/img/datapipeline/part1_cover_architecture.png
 importance: 1
 category: data pipelines
