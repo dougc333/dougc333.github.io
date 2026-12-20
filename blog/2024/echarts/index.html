@@ -532,9 +532,9 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
           description: "",
-          section: "News",},{id: "projects-data-pipeline-part-1-setting-up-crawl-dir",
-          title: 'Data Pipeline Part 1: Setting Up crawl_dir',
-          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps",
+          section: "News",},{id: "projects-data-pipeline-part-1-immutable-dirs-and-promotion-gates",
+          title: 'Data Pipeline Part 1: Immutable dirs and Promotion gates.',
+          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps. This prevents lost runs, forces all runs to be saved for experiment result persistence. Promotion gates after human review in a React App. This makes the pdf processing reliable and verifies the data drift.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part1_dirstructure/";
             },},{id: "projects-data-pipeline-part-2-pre-ingestion-analysis-amp-deduplication",
@@ -567,6 +567,11 @@ ninja.data = [{
           description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part6_formspart2/";
+            },},{id: "projects-project-6",
+          title: 'project 6',
+          description: "a project with no image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part7_doc_pptx_xlsx/";
             },},{id: "projects-browsergym-deepseek-automating-miniwob-and-webarena",
           title: 'BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena',
           description: "Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export",
@@ -577,11 +582,6 @@ ninja.data = [{
           description: "a project with a background image",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_pdf_routing/";
-            },},{id: "projects-project-6",
-          title: 'project 6',
-          description: "a project with no image",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/6_project/";
             },},{id: "projects-project-7",
           title: 'project 7',
           description: "with background image",
