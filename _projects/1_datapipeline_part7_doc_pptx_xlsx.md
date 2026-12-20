@@ -1,10 +1,10 @@
 ---
 layout: page
-title: project 6
-description: a project with no image
+title: "Data Pipeline Part 7: Extracting Word, PowerPoint and Excel Files"
+description: Extract Word, PowerPoint and Excel files as XML instead of flattening them to text like a PDF, which preserves the reading order
 img:
 importance: 4
-category: fun
+category: data pipelines
 ---
 
 How to extract text from MS documents. 
