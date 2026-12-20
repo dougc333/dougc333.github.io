@@ -1,0 +1,697 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena | Project Page </title> <meta name="author" content="Doug Chang"> <meta name="description" content="Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export"> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dougc333.github.io/projects/4_BrowserGym/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Project Page </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/"> </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">submenus </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/books/">bookshelf</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/blog/">blog</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena</h1> <p class="post-description">Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export</p> </header> <article> <p><strong>Source Repository:</strong> <a href="https://github.com/dougc333/BrowserGym" rel="external nofollow noopener" target="_blank">github.com/dougc333/BrowserGym</a> (<code class="language-plaintext highlighter-rouge">llm_controller_demo/</code>, <code class="language-plaintext highlighter-rouge">browsergym/miniwob/</code>, <code class="language-plaintext highlighter-rouge">browsergym/webarena/</code>, <code class="language-plaintext highlighter-rouge">demo_agent/</code>)</p> <hr> <h2 id="overview">Overview</h2> <p>Web-agent benchmarks like <strong>MiniWoB++</strong> and <strong>WebArena</strong> turn a live Chromium browser into a Gymnasium reinforcement-learning environment. At every step $t$, the environment emits an observation $o_t$ (the page’s flattened accessibility tree with interactive <code class="language-plaintext highlighter-rouge">[bid]</code> tags, open tabs, error feedback, and an optional screenshot), the LLM policy $\pi(a_t \mid o_t, h_t)$ produces a single executable action $a_t$, and the environment steps Playwright forward to return $(o_{t+1}, r_t, \text{done})$ with sparse binary reward $r_t \in {0, 1}$.</p> <p>In <a href="https://github.com/dougc333/BrowserGym/tree/main/llm_controller_demo" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">llm_controller_demo/</code></a>, we wire <strong>DeepSeek</strong> (<code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code> via the OpenAI-compatible Nous Portal API) into a real-time <strong>FastAPI + WebSocket + React 19</strong> control studio so you can:</p> <ol> <li> <strong>Watch DeepSeek drive Chromium live</strong> (step-by-step with human approval/DAgger corrections, or unsupervised in Autopilot mode).</li> <li> <strong>Switch seamlessly between DOM <code class="language-plaintext highlighter-rouge">[bid]</code> actions and pixel-coordinate vision actions</strong> using a 50 px red coordinate grid overlaid directly onto each screenshot.</li> <li> <strong>Sequence across MiniWoB++ and WebArena benchmarks</strong> in batch runs while recording every transition into <code class="language-plaintext highlighter-rouge">runs/&lt;episode_id&gt;.json</code> for Supervised Fine-Tuning (<code class="language-plaintext highlighter-rouge">sft_chat</code>), Behavior Cloning (<code class="language-plaintext highlighter-rouge">obs_action</code>), or DPO (<code class="language-plaintext highlighter-rouge">preference</code>) export.</li> </ol> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/browsergym/deepseek_architecture_loop-480.webp 480w,/assets/img/browsergym/deepseek_architecture_loop-800.webp 800w,/assets/img/browsergym/deepseek_architecture_loop-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/browsergym/deepseek_architecture_loop.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="BrowserGym x DeepSeek Controller Architecture" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> End-to-end architecture of <code>llm_controller_demo/</code>: a React 19 + Zustand + Zod frontend communicates over WebSockets with a FastAPI bridge, which marshals Playwright's synchronous API onto one dedicated <code>EnvWorker</code> OS thread and queries DeepSeek through <code>NousPolicy</code>. </div> <h3 id="key-architectural-choices">Key Architectural Choices</h3> <ul> <li> <strong>Single-thread Playwright executor (<code class="language-plaintext highlighter-rouge">server/env_worker.py</code>):</strong> Playwright’s sync API cannot run inside an <code class="language-plaintext highlighter-rouge">asyncio</code> event loop, and BrowserGym keeps one global Playwright instance bound to the thread that created it. All <code class="language-plaintext highlighter-rouge">env.reset()</code> and <code class="language-plaintext highlighter-rouge">env.step()</code> calls run inside a process-wide <code class="language-plaintext highlighter-rouge">ThreadPoolExecutor(max_workers=1)</code> while FastAPI stays asynchronous around it.</li> <li> <strong>Hybrid Action Space (<code class="language-plaintext highlighter-rouge">HighLevelActionSet</code>):</strong> Configured with <code class="language-plaintext highlighter-rouge">subsets=["chat", "tab", "nav", "bid", "coord", "infeas"]</code>. When DOM elements exist, DeepSeek emits <code class="language-plaintext highlighter-rouge">click("14")</code> or <code class="language-plaintext highlighter-rouge">fill("16", "cierra")</code>; on canvas/SVG widgets with no accessible nodes (like <code class="language-plaintext highlighter-rouge">tic-tac-toe</code>, <code class="language-plaintext highlighter-rouge">draw-line</code>, or <code class="language-plaintext highlighter-rouge">drag-box</code>), it falls back to <code class="language-plaintext highlighter-rouge">mouse_click(x, y)</code> and <code class="language-plaintext highlighter-rouge">mouse_drag_and_drop(x1, y1, x2, y2)</code>.</li> <li> <strong>50 px Red Coordinate Grid (<code class="language-plaintext highlighter-rouge">annotate_screenshot</code>):</strong> Whenever vision is enabled, <code class="language-plaintext highlighter-rouge">policies.py</code> draws semi-transparent red grid lines every 50 px labeled along the top ($x$) and left ($y$) edges, and stores that exact annotated JPEG inside the saved trajectory prompt so SFT exports match inference 1:1.</li> <li> <strong>Strict Wire Validation (<code class="language-plaintext highlighter-rouge">protocol.py</code> ↔ <code class="language-plaintext highlighter-rouge">schemas.ts</code>):</strong> Every WebSocket command (<code class="language-plaintext highlighter-rouge">reset</code>, <code class="language-plaintext highlighter-rouge">think</code>, <code class="language-plaintext highlighter-rouge">act</code>, <code class="language-plaintext highlighter-rouge">run</code>, <code class="language-plaintext highlighter-rouge">batch</code>, <code class="language-plaintext highlighter-rouge">pause</code>, <code class="language-plaintext highlighter-rouge">cancel</code>) and server event is validated with Pydantic on the backend and Zod on the frontend.</li> </ul> <hr> <h2 id="step-1-install-browsergym-and-the-controller-studio">Step 1: Install BrowserGym and the Controller Studio</h2> <p>BrowserGym pins <strong>Playwright 1.44</strong>, which requires <strong>Python 3.10–3.12</strong> (plus <strong>Node 20+</strong> for the React frontend).</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/dougc333/BrowserGym.git
+<span class="nb">cd </span>BrowserGym/llm_controller_demo
+
+<span class="c"># Create a Python 3.12 virtual environment</span>
+python3.12 <span class="nt">-m</span> venv .venv
+<span class="nb">source</span> .venv/bin/activate
+
+<span class="c"># Install BrowserGym core + miniwob, FastAPI bridge deps, Chromium, and web UI packages</span>
+make <span class="nb">install</span>
+</code></pre></div></div> <blockquote> <p><strong>Python 3.13 fallback:</strong> If you only have Python 3.13 installed, install BrowserGym without pinned Playwright deps first: <code class="language-plaintext highlighter-rouge">pip install --no-deps -e ../browsergym/core -e ../browsergym/miniwob &amp;&amp; pip install playwright gymnasium numpy pyparsing Pillow beautifulsoup4 "lxml&lt;6" &amp;&amp; playwright install chromium</code></p> </blockquote> <hr> <h2 id="step-2-configure-deepseek-as-the-llm-policy">Step 2: Configure DeepSeek as the LLM Policy</h2> <p><code class="language-plaintext highlighter-rouge">server/policies.py</code> implements <code class="language-plaintext highlighter-rouge">NousPolicy</code>, an OpenAI-compatible <code class="language-plaintext highlighter-rouge">/v1/chat/completions</code> client pre-configured with DeepSeek models (defaulting to <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code>, which supports both vision inputs and configurable reasoning effort).</p> <h3 id="option-a--deepseek-via-nous-portal-default-in-this-repo">Option A — DeepSeek via Nous Portal (Default in this Repo)</h3> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">NOUS_API_KEY</span><span class="o">=</span><span class="s2">"your-nous-portal-key"</span>
+<span class="nb">export </span><span class="nv">NOUS_BASE_URL</span><span class="o">=</span><span class="s2">"https://inference-api.nousresearch.com/v1"</span>
+<span class="nb">export </span><span class="nv">NOUS_MODEL</span><span class="o">=</span><span class="s2">"deepseek/deepseek-v4.1-flash"</span>
+<span class="nb">export </span><span class="nv">NOUS_REASONING_EFFORT</span><span class="o">=</span><span class="s2">"low"</span>   <span class="c"># low | high | xhigh | max ("" = provider default)</span>
+<span class="nb">export </span><span class="nv">NOUS_TIMEOUT_SECONDS</span><span class="o">=</span><span class="s2">"120"</span>
+</code></pre></div></div> <p>The UI policy picker exposes <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code> (vision-enabled), <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4-flash-vision-exp</code> (vision-enabled), and text-only / cheap alternatives (<code class="language-plaintext highlighter-rouge">qwen/qwen3.7-flash</code>, <code class="language-plaintext highlighter-rouge">tencent/hy4-flash:free</code>, etc.). Non-vision models are automatically guarded in <code class="language-plaintext highlighter-rouge">_nous_is_vision(model)</code>: if a text-only model such as <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4-pro</code> is selected while <strong>Send screenshot</strong> is checked, the bridge strips the image before calling the API to prevent HTTP 400 errors.</p> <h3 id="option-b--pointing-nouspolicy-directly-at-the-deepseek-api">Option B — Pointing <code class="language-plaintext highlighter-rouge">NousPolicy</code> Directly at the DeepSeek API</h3> <p>Because <code class="language-plaintext highlighter-rouge">NousPolicy</code> speaks standard OpenAI Chat Completions (<code class="language-plaintext highlighter-rouge">POST {NOUS_BASE_URL}/chat/completions</code>), you can also point it directly at DeepSeek’s hosted endpoint with zero code changes:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">NOUS_API_KEY</span><span class="o">=</span><span class="s2">"sk-your-deepseek-api-key"</span>
+<span class="nb">export </span><span class="nv">NOUS_BASE_URL</span><span class="o">=</span><span class="s2">"https://api.deepseek.com/v1"</span>
+<span class="nb">export </span><span class="nv">NOUS_MODEL</span><span class="o">=</span><span class="s2">"deepseek-chat"</span>        <span class="c"># or deepseek-reasoner</span>
+<span class="nb">export </span><span class="nv">NOUS_REASONING_EFFORT</span><span class="o">=</span><span class="s2">""</span>          <span class="c"># omit Nous-specific reasoning_effort header</span>
+</code></pre></div></div> <h3 id="prompt-format--action-decoder">Prompt Format &amp; Action Decoder</h3> <p>At every step, <code class="language-plaintext highlighter-rouge">build_prompt()</code> packages the goal, open tabs, visible AXTree, <code class="language-plaintext highlighter-rouge">HighLevelActionSet</code> reference, prior action history (including any Playwright error trace), and the grid-annotated screenshot. DeepSeek replies in a compact two-tag protocol parsed by <code class="language-plaintext highlighter-rouge">parse_response()</code>:</p> <div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;thinking&gt;</span>The dot is at approximately (78, 160). I need to draw a vertical line through it by dragging from above to below at the same x-coordinate.<span class="nt">&lt;/thinking&gt;</span>
+<span class="nt">&lt;action&gt;</span>mouse_drag_and_drop(78, 90, 78, 235)<span class="nt">&lt;/action&gt;</span>
+</code></pre></div></div> <blockquote> <p><strong>Guardrail on reasoning token exhaustion:</strong> In <code class="language-plaintext highlighter-rouge">NousPolicy.__call__</code>, <code class="language-plaintext highlighter-rouge">max_tokens</code> is set to <code class="language-plaintext highlighter-rouge">4096</code>. If <code class="language-plaintext highlighter-rouge">finish_reason == "length"</code> with empty content (reasoning consumed the full output budget), the server raises an explicit <code class="language-plaintext highlighter-rouge">RuntimeError</code> instead of silently emitting <code class="language-plaintext highlighter-rouge">noop()</code>.</p> </blockquote> <hr> <h2 id="step-3-set-up-and-automate-miniwob">Step 3: Set Up and Automate MiniWoB++</h2> <p>MiniWoB++ runs 100% locally from static HTML files—no Docker containers required.</p> <h3 id="31-clone-the-pinned-miniwob-commit">3.1 Clone the Pinned MiniWoB++ Commit</h3> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># From BrowserGym/llm_controller_demo/</span>
+make miniwob
+</code></pre></div></div> <p>This runs the root Makefile target <code class="language-plaintext highlighter-rouge">setup-miniwob</code>, which clones <code class="language-plaintext highlighter-rouge">Farama-Foundation/miniwob-plusplus</code>, resets it to commit <code class="language-plaintext highlighter-rouge">7fd85d71a4b60325c6585396ec4f48377d049838</code> for reproducibility, and appends <code class="language-plaintext highlighter-rouge">MINIWOB_URL</code> to <code class="language-plaintext highlighter-rouge">.env</code>:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">MINIWOB_URL</span><span class="o">=</span><span class="s2">"file:///path/to/BrowserGym/miniwob-plusplus/miniwob/html/miniwob/"</span>
+</code></pre></div></div> <h3 id="32-launch-the-interactive-studio--benchmark-runner">3.2 Launch the Interactive Studio &amp; Benchmark Runner</h3> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Starts FastAPI bridge on :8000 and Vite dev UI on :5173</span>
+make dev
+
+<span class="c"># Or build once and serve both API + UI from http://localhost:8000</span>
+make serve
+</code></pre></div></div> <p>Inside the UI at <code class="language-plaintext highlighter-rouge">http://localhost:5173</code>:</p> <ol> <li> <strong>Live Episode tab:</strong> Choose <code class="language-plaintext highlighter-rouge">miniwob.tic-tac-toe</code> (or any of the 125 MiniWoB tasks), select <strong>Policy π = Nous</strong> → <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code>, toggle <strong>Show Chromium window</strong> to watch the live browser, and toggle <strong>Send screenshot</strong> for canvas/spatial tasks. Click <strong>env.reset()</strong>, then <strong>Propose</strong> → <strong>Approve &amp; step</strong>, or click <strong>Autopilot</strong> to let DeepSeek drive the whole episode automatically.</li> <li> <strong>Benchmark Runner tab:</strong> Select the <code class="language-plaintext highlighter-rouge">miniwob</code> benchmark, check multiple tasks (or click <strong>select all shown</strong>), configure <strong>Seeds (first × count)</strong> and <strong>Max steps</strong> (set to <code class="language-plaintext highlighter-rouge">15–20</code> for calendar/flight tasks), and click <strong>Run N episodes</strong>. Every episode is persisted under <code class="language-plaintext highlighter-rouge">llm_controller_demo/runs/&lt;timestamp&gt;-&lt;id&gt;.json</code>.</li> </ol> <h3 id="33-headless-cli-batch-sweeps-demo_agentrun_demopy">3.3 Headless CLI Batch Sweeps (<code class="language-plaintext highlighter-rouge">demo_agent/run_demo.py</code>)</h3> <p>If you want to sweep all MiniWoB tasks sequentially from the terminal with Playwright’s visual action overlays enabled (<code class="language-plaintext highlighter-rouge">--visual_effects true</code>), BrowserGym also includes <code class="language-plaintext highlighter-rouge">demo_agent/run_demo.py</code> (uses the standard <code class="language-plaintext highlighter-rouge">openai</code> SDK, configurable via <code class="language-plaintext highlighter-rouge">OPENAI_BASE_URL</code> + <code class="language-plaintext highlighter-rouge">OPENAI_API_KEY</code>):</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> ../demo_agent
+<span class="nb">export </span><span class="nv">OPENAI_BASE_URL</span><span class="o">=</span><span class="s2">"https://inference-api.nousresearch.com/v1"</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$NOUS_API_KEY</span><span class="s2">"</span>
+
+python run_demo.py <span class="se">\</span>
+  <span class="nt">--model_name</span> deepseek/deepseek-v4.1-flash <span class="se">\</span>
+  <span class="nt">--all_miniwob</span> <span class="nb">true</span> <span class="se">\</span>
+  <span class="nt">--max_steps</span> 15 <span class="se">\</span>
+  <span class="nt">--use_axtree</span> <span class="nb">true</span> <span class="se">\</span>
+  <span class="nt">--use_screenshot</span> <span class="nb">true</span> <span class="se">\</span>
+  <span class="nt">--delay_between_tasks</span> 2.0
+</code></pre></div></div> <hr> <h2 id="step-4-set-up-and-automate-webarena-and-webarena-verified">Step 4: Set Up and Automate WebArena (and WebArena Verified)</h2> <p>Unlike MiniWoB++, <strong>WebArena</strong> evaluates agents across six full-stack self-hosted web applications (OneStopShop e-commerce, Magento Admin, Postmill/Reddit, GitLab, Kiwix Wikipedia, and OpenStreetMap). <code class="language-plaintext highlighter-rouge">llm_controller_demo/server/env_worker.py</code> automatically discovers <code class="language-plaintext highlighter-rouge">browsergym.webarena</code> and <code class="language-plaintext highlighter-rouge">browsergym.webarena_verified</code> on startup as soon as the packages are installed and their environment variables are exported.</p> <h3 id="41-deploy-the-webarena-docker-services">4.1 Deploy the WebArena Docker Services</h3> <p>Provision a Linux VM (recommended: 32 GB+ RAM, 200 GB+ disk) using either:</p> <ul> <li> <strong>Option 1 (Official Docker stack):</strong> Follow <a href="https://github.com/web-arena-x/webarena/blob/main/environment_docker/README.md" rel="external nofollow noopener" target="_blank">web-arena-x/webarena <code class="language-plaintext highlighter-rouge">environment_docker/README.md</code></a>.</li> <li> <strong>Option 2 (Recommended by BrowserGym):</strong> Use <a href="https://github.com/gasse/webarena-setup/tree/main/webarena" rel="external nofollow noopener" target="_blank">gasse/webarena-setup</a>, which exposes customizable domain ports plus a remote <code class="language-plaintext highlighter-rouge">WA_FULL_RESET</code> endpoint so BrowserGym can reset stateful databases between episodes.</li> </ul> <h3 id="42-install-browsergym-webarena-and-tokenizer-data">4.2 Install <code class="language-plaintext highlighter-rouge">browsergym-webarena</code> and Tokenizer Data</h3> <p>From your active <code class="language-plaintext highlighter-rouge">.venv</code>:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install WebArena from the local BrowserGym monorepo</span>
+pip <span class="nb">install</span> <span class="nt">-e</span> ../browsergym/webarena
+
+<span class="c"># Required NLTK sentence tokenizer for WebArena evaluation</span>
+python <span class="nt">-c</span> <span class="s2">"import nltk; nltk.download('punkt_tab')"</span>
+
+<span class="c"># Optional: also install WebArena Verified (812 cleaned tasks + 258-task hard subset)</span>
+pip <span class="nb">install </span>git+https://github.com/ServiceNow/webarena-verified
+pip <span class="nb">install</span> <span class="nt">-e</span> ../browsergym/webarena_verified
+</code></pre></div></div> <h3 id="43-export-the-wa_-environment-variables">4.3 Export the <code class="language-plaintext highlighter-rouge">WA_*</code> Environment Variables</h3> <p>BrowserGym requires the <code class="language-plaintext highlighter-rouge">WA_</code> prefix on all seven WebArena endpoints (checked in <code class="language-plaintext highlighter-rouge">browsergym/webarena/src/browsergym/webarena/instance.py</code>):</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">BASE_URL</span><span class="o">=</span><span class="s2">"http://&lt;YOUR_WEBARENA_HOST&gt;"</span>   <span class="c"># e.g. http://10.0.0.15 or your cloud VM hostname</span>
+
+<span class="nb">export </span><span class="nv">WA_SHOPPING</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:8082/"</span>
+<span class="nb">export </span><span class="nv">WA_SHOPPING_ADMIN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:8083/admin"</span>
+<span class="nb">export </span><span class="nv">WA_REDDIT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:8080"</span>
+<span class="nb">export </span><span class="nv">WA_GITLAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:9001"</span>
+<span class="nb">export </span><span class="nv">WA_WIKIPEDIA</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:8081/wikipedia_en_all_maxi_2022-05/A/User:The_other_Kiwix_guy/Landing"</span>
+<span class="nb">export </span><span class="nv">WA_MAP</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:443"</span>
+<span class="nb">export </span><span class="nv">WA_HOMEPAGE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:80"</span>
+
+<span class="c"># Set if your WebArena deployment exposes the remote reset service; leave empty otherwise</span>
+<span class="nb">export </span><span class="nv">WA_FULL_RESET</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">:7565"</span>
+
+<span class="c"># Required ONLY for WebArena's built-in evaluation judge (llm_fuzzy_match uses GPT-4)</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-your-openai-key"</span>
+</code></pre></div></div> <blockquote> <p><strong>Running a single WebArena site (e.g., Shopping or Reddit only):</strong> With <code class="language-plaintext highlighter-rouge">browsergym.webarena_verified</code>, you can set unused site URLs to <code class="language-plaintext highlighter-rouge">"todo"</code> and filter tasks by domain in Python (<code class="language-plaintext highlighter-rouge">task_metadata("webarena_verified").groupby("sites").get_group("shopping")</code>) or benchmark against <code class="language-plaintext highlighter-rouge">bgym.DEFAULT_BENCHMARKS["webarena_verified_hard"]()</code>.</p> </blockquote> <h3 id="44-run-deepseek-on-webarena-through-the-same-controller">4.4 Run DeepSeek on WebArena Through the Same Controller</h3> <p>Restart <code class="language-plaintext highlighter-rouge">make dev</code> (or <code class="language-plaintext highlighter-rouge">make serve</code>) after exporting the <code class="language-plaintext highlighter-rouge">WA_*</code> variables:</p> <ol> <li> <code class="language-plaintext highlighter-rouge">EnvWorker</code> imports <code class="language-plaintext highlighter-rouge">browsergym.webarena</code> and <code class="language-plaintext highlighter-rouge">browsergym.webarena_verified</code> automatically—<code class="language-plaintext highlighter-rouge">webarena</code> and <code class="language-plaintext highlighter-rouge">webarena_verified</code> now appear in the <strong>Benchmark Runner</strong> dropdown alongside <code class="language-plaintext highlighter-rouge">miniwob</code>.</li> <li> <strong>Raise <code class="language-plaintext highlighter-rouge">Max steps</code> to <code class="language-plaintext highlighter-rouge">30–50</code>:</strong> WebArena tasks routinely span multi-page searches, filters, pagination, and cross-tab workflows (unlike 1–5 step MiniWoB micro-tasks).</li> <li> <strong>Set <code class="language-plaintext highlighter-rouge">NOUS_REASONING_EFFORT="high"</code></strong> (or choose <code class="language-plaintext highlighter-rouge">high</code> in the UI Reasoning dropdown) for complex multi-site planning, and enable <strong>Send screenshot</strong> for map/storefront layout disambiguation.</li> <li>Click <strong>Run episodes</strong>: DeepSeek steps through each <code class="language-plaintext highlighter-rouge">(task, seed)</code> pair in Chromium, logs every AXTree + screenshot + thought + action to <code class="language-plaintext highlighter-rouge">runs/&lt;id&gt;.json</code>, and computes live pass rate per task.</li> </ol> <hr> <h2 id="watching-deepseek-control-the-browser-recorded-benchmark-sequences">Watching DeepSeek Control the Browser: Recorded Benchmark Sequences</h2> <p>All sequences below are rendered directly from <strong>actual recorded Chromium frames, 50 px red-grid images, <code class="language-plaintext highlighter-rouge">&lt;thinking&gt;</code> traces, and <code class="language-plaintext highlighter-rouge">&lt;action&gt;</code> calls</strong> stored in <code class="language-plaintext highlighter-rouge">/Users/dc/BrowserGym/llm_controller_demo/runs/</code> using <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code>.</p> <h3 id="sequence-1-pure-coordinate-visual-control-miniwobtic-tac-toe--4-step-win">Sequence 1: Pure Coordinate Visual Control (<code class="language-plaintext highlighter-rouge">miniwob.tic-tac-toe</code> — 4-Step Win)</h3> <p>In <code class="language-plaintext highlighter-rouge">miniwob.tic-tac-toe</code>, the 3×3 game board is drawn without interactive DOM <code class="language-plaintext highlighter-rouge">[bid]</code> nodes on the empty squares. DeepSeek inspects the screenshot, detects the absence of <code class="language-plaintext highlighter-rouge">[bid]</code> elements, and plays the entire game via raw <code class="language-plaintext highlighter-rouge">mouse_click(x, y)</code> coordinates—opening center, setting a top-left fork, blocking O’s bottom-row threat, and closing the diagonal for <code class="language-plaintext highlighter-rouge">reward = 1.0</code>.</p> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/browsergym/seq_tic_tac_toe-480.webp 480w,/assets/img/browsergym/seq_tic_tac_toe-800.webp 800w,/assets/img/browsergym/seq_tic_tac_toe-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/browsergym/seq_tic_tac_toe.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="DeepSeek controlling Chromium on miniwob.tic-tac-toe across 4 steps" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Real 4-step Chromium sequence from run <code>20261122-185349-8c10b3.json</code> (<code>deepseek/deepseek-v4.1-flash</code>). Crosshairs mark the exact pixel coordinates emitted by DeepSeek at each turn: <code>(112, 195)</code> → <code>(74, 128)</code> → <code>(55, 243)</code> → <code>(200, 132)</code>. </div> <h3 id="sequence-2-50-px-red-grid-vision-visual-self-correction--axtree-handoff-draw-line--drag-box">Sequence 2: 50 px Red-Grid Vision, Visual Self-Correction &amp; AXTree Handoff (<code class="language-plaintext highlighter-rouge">draw-line</code> &amp; <code class="language-plaintext highlighter-rouge">drag-box</code>)</h3> <p>When <strong>Send screenshot</strong> is enabled, <code class="language-plaintext highlighter-rouge">annotate_screenshot(step=50)</code> overlays labeled pixel axes onto the viewport so DeepSeek reads coordinates directly rather than guessing.</p> <ul> <li> <strong>Row A (<code class="language-plaintext highlighter-rouge">miniwob.draw-line</code>):</strong> On <code class="language-plaintext highlighter-rouge">t=0</code>, DeepSeek drags vertically at <code class="language-plaintext highlighter-rouge">x = 78</code> (<code class="language-plaintext highlighter-rouge">mouse_drag_and_drop(78, 90, 78, 235)</code>). On <code class="language-plaintext highlighter-rouge">t=1</code>, it inspects the rendered line against the purple dot, recognizes <em>“The existing line is slightly left of the dot”</em>, and <strong>visually self-corrects</strong> with <code class="language-plaintext highlighter-rouge">mouse_drag_and_drop(80, 80, 80, 240)</code>. On <code class="language-plaintext highlighter-rouge">t=2</code>, it switches seamlessly from pixel coordinates back into DOM <code class="language-plaintext highlighter-rouge">[bid]</code> space with <code class="language-plaintext highlighter-rouge">click("14")</code> (Submit) for <code class="language-plaintext highlighter-rouge">reward = 1.0</code>.</li> <li> <strong>Row B (<code class="language-plaintext highlighter-rouge">miniwob.drag-box</code>):</strong> DeepSeek reads both bounding boxes off the red grid—small red box <code class="language-plaintext highlighter-rouge">'s'</code> at <code class="language-plaintext highlighter-rouge">(88–128, 100–140)</code> and large blue box <code class="language-plaintext highlighter-rouge">'L'</code> at <code class="language-plaintext highlighter-rouge">(128–212, 133–228)</code>—executes <code class="language-plaintext highlighter-rouge">mouse_drag_and_drop(108, 120, 170, 180)</code>, visually verifies full containment on <code class="language-plaintext highlighter-rouge">t=1</code>, and clicks <code class="language-plaintext highlighter-rouge">click('19')</code> to submit.</li> </ul> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/browsergym/seq_vision_grid_actions-480.webp 480w,/assets/img/browsergym/seq_vision_grid_actions-800.webp 800w,/assets/img/browsergym/seq_vision_grid_actions-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/browsergym/seq_vision_grid_actions.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="50px Red-Grid Vision Self-Correction on draw-line and drag-box" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Actual grid-annotated inputs seen by DeepSeek on <code>miniwob.draw-line</code> (<code>20261123-044304-c68564.json</code>) and <code>miniwob.drag-box</code> (<code>20261123-065633-7ded75.json</code>), with cyan arrows marking the emitted <code>mouse_drag_and_drop</code> vectors before handing off to AXTree <code>click(bid)</code>. </div> <h3 id="sequence-3-fast-axtree-form-sequencing--live-playwright-error-recovery-login-user--book-flight">Sequence 3: Fast AXTree Form Sequencing &amp; Live Playwright Error Recovery (<code class="language-plaintext highlighter-rouge">login-user</code> &amp; <code class="language-plaintext highlighter-rouge">book-flight</code>)</h3> <p>On pure DOM forms, text-only AXTree control is both fast and token-efficient: <code class="language-plaintext highlighter-rouge">miniwob.login-user</code> completes in <strong>3 steps / 6.4 s total</strong> (<code class="language-plaintext highlighter-rouge">fill('16', 'cierra')</code> → <code class="language-plaintext highlighter-rouge">fill('19', '11L')</code> → <code class="language-plaintext highlighter-rouge">click('20')</code>, using just 36–55 output tokens per step).</p> <p>On complex widgets like <code class="language-plaintext highlighter-rouge">miniwob.book-flight</code>, BrowserGym feeds <code class="language-plaintext highlighter-rouge">last_action_error</code> directly back into the next prompt. When <code class="language-plaintext highlighter-rouge">fill('25', '12/05/2016')</code> triggers <code class="language-plaintext highlighter-rouge">TimeoutError: Locator.fill: Timeout 500ms exceeded</code> on <code class="language-plaintext highlighter-rouge">t=3</code>, DeepSeek diagnoses that <code class="language-plaintext highlighter-rouge">[25]</code> is a <code class="language-plaintext highlighter-rouge">readonly</code> datepicker, recovers on <code class="language-plaintext highlighter-rouge">t=4</code> with <code class="language-plaintext highlighter-rouge">click('25')</code> to open the calendar popup, and selects gridcell <code class="language-plaintext highlighter-rouge">'5'</code> (<code class="language-plaintext highlighter-rouge">click('81')</code>) on <code class="language-plaintext highlighter-rouge">t=5</code>.</p> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/browsergym/seq_forms_and_recovery-480.webp 480w,/assets/img/browsergym/seq_forms_and_recovery-800.webp 800w,/assets/img/browsergym/seq_forms_and_recovery-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/browsergym/seq_forms_and_recovery.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="AXTree Form Automation on login-user and Playwright Error Recovery on book-flight" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Top: 3-step AXTree-only completion of <code>miniwob.login-user</code> (<code>20261123-093913-45555c.json</code>). Bottom: live error diagnosis and recovery on <code>miniwob.book-flight</code> (<code>20261123-063548-5df306.json</code>) after Playwright rejects <code>fill()</code> on a readonly date input. </div> <hr> <h2 id="empirical-results-across-37-saved-deepseek-episodes">Empirical Results Across 37 Saved DeepSeek Episodes</h2> <p>Across <strong>37 recorded DeepSeek episodes</strong> (35 on <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4.1-flash</code>, 2 on <code class="language-plaintext highlighter-rouge">deepseek/deepseek-v4-pro</code>, <strong>149 total browser steps</strong>), DeepSeek solved <strong>29 / 37 (78.4%)</strong>, achieving <strong>100% pass rate on 10 of 14 tasks</strong> and <strong>8 / 9 (88.9%)</strong> on pure-coordinate <code class="language-plaintext highlighter-rouge">tic-tac-toe</code>:</p> <table> <thead> <tr> <th>MiniWoB Task</th> <th style="text-align: right">Runs</th> <th style="text-align: right">Passed</th> <th style="text-align: right">Avg Steps</th> <th style="text-align: right">Avg Latency / Step</th> <th style="text-align: right">Avg Tokens (In / Out)</th> <th>Control Mode</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.click-button</code></td> <td style="text-align: right">5</td> <td style="text-align: right">5</td> <td style="text-align: right">1.0</td> <td style="text-align: right">2.44 s</td> <td style="text-align: right">1,450 / 41</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.draw-line</code></td> <td style="text-align: right">4</td> <td style="text-align: right">4</td> <td style="text-align: right">2.5</td> <td style="text-align: right">4.63 s</td> <td style="text-align: right">1,832 / 397</td> <td>50 px Grid + <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.click-checkboxes</code></td> <td style="text-align: right">3</td> <td style="text-align: right">3</td> <td style="text-align: right">2.0</td> <td style="text-align: right">2.77 s</td> <td style="text-align: right">1,819 / 57</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.circle-center</code></td> <td style="text-align: right">2</td> <td style="text-align: right">2</td> <td style="text-align: right">2.0</td> <td style="text-align: right">3.58 s</td> <td style="text-align: right">1,689 / 221</td> <td>50 px Grid + <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.enter-text</code></td> <td style="text-align: right">2</td> <td style="text-align: right">2</td> <td style="text-align: right">2.0</td> <td style="text-align: right">2.83 s</td> <td style="text-align: right">1,697 / 72</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.buy-ticket</code></td> <td style="text-align: right">1</td> <td style="text-align: right">1</td> <td style="text-align: right">1.0</td> <td style="text-align: right">1.90 s</td> <td style="text-align: right">1,945 / 100</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.choose-list</code></td> <td style="text-align: right">1</td> <td style="text-align: right">1</td> <td style="text-align: right">2.0</td> <td style="text-align: right">2.78 s</td> <td style="text-align: right">1,568 / 104</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.copy-paste</code></td> <td style="text-align: right">1</td> <td style="text-align: right">1</td> <td style="text-align: right">2.0</td> <td style="text-align: right">4.50 s</td> <td style="text-align: right">1,922 / 317</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.drag-box</code></td> <td style="text-align: right">1</td> <td style="text-align: right">1</td> <td style="text-align: right">2.0</td> <td style="text-align: right">8.73 s</td> <td style="text-align: right">1,829 / 974</td> <td>50 px Grid + <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.login-user</code></td> <td style="text-align: right">1</td> <td style="text-align: right">1</td> <td style="text-align: right">3.0</td> <td style="text-align: right">2.14 s</td> <td style="text-align: right">1,641 / 43</td> <td>AXTree <code class="language-plaintext highlighter-rouge">[bid]</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.tic-tac-toe</code></td> <td style="text-align: right">9</td> <td style="text-align: right">8</td> <td style="text-align: right">4.4</td> <td style="text-align: right">18.03 s</td> <td style="text-align: right">1,856 / 2,001</td> <td>Pure Vision <code class="language-plaintext highlighter-rouge">(x, y)</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.book-flight</code></td> <td style="text-align: right">1</td> <td style="text-align: right">0</td> <td style="text-align: right">10.0</td> <td style="text-align: right">2.97 s</td> <td style="text-align: right">2,262 / 134</td> <td>Hit <code class="language-plaintext highlighter-rouge">max_steps=10</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.choose-date</code></td> <td style="text-align: right">4</td> <td style="text-align: right">0</td> <td style="text-align: right">10.0</td> <td style="text-align: right">3.29 s</td> <td style="text-align: right">2,946 / 138</td> <td>Hit <code class="language-plaintext highlighter-rouge">max_steps=10</code> </td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">miniwob.choose-date-nodelay</code></td> <td style="text-align: right">2</td> <td style="text-align: right">0</td> <td style="text-align: right">10.0</td> <td style="text-align: right">3.43 s</td> <td style="text-align: right">2,687 / 124</td> <td>Hit <code class="language-plaintext highlighter-rouge">max_steps=10</code> </td> </tr> <tr> <td><strong>Total</strong></td> <td style="text-align: right"><strong>37</strong></td> <td style="text-align: right"><strong>29 (78.4%)</strong></td> <td style="text-align: right"><strong>4.0</strong></td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td><strong>149 steps recorded</strong></td> </tr> </tbody> </table> <h3 id="why-did-all-7-failures-occur-on-datepickers--flight-booking">Why Did All 7 Failures Occur on Datepickers &amp; Flight Booking?</h3> <p>Inspecting <code class="language-plaintext highlighter-rouge">20261123-063042-45dde1.json</code> (<code class="language-plaintext highlighter-rouge">miniwob.choose-date</code>, goal: <code class="language-plaintext highlighter-rouge">Select 03/17/2016</code>) reveals a clean horizon-budget bottleneck rather than a reasoning error:</p> <ul> <li> <code class="language-plaintext highlighter-rouge">t=0</code>: Attempts <code class="language-plaintext highlighter-rouge">fill('17', '03/17/2016')</code> → <code class="language-plaintext highlighter-rouge">TimeoutError</code> (readonly input).</li> <li> <code class="language-plaintext highlighter-rouge">t=1</code>: Immediately diagnoses the readonly widget and clicks <code class="language-plaintext highlighter-rouge">[17]</code> to open the calendar (starts at <strong>December 2016</strong>).</li> <li> <code class="language-plaintext highlighter-rouge">t=2..9</code>: Accurately counts backwards one month per step (<code class="language-plaintext highlighter-rouge">Dec → Nov → Oct → Sep → Aug → Jul → Jun → May</code>) with zero misclicks, before hitting the default <code class="language-plaintext highlighter-rouge">max_steps=10</code> ceiling two clicks short of March!</li> </ul> <p>Reaching March from December requires <strong>12 steps minimum</strong> (<code class="language-plaintext highlighter-rouge">open</code> + 9 <code class="language-plaintext highlighter-rouge">Prev</code> clicks + <code class="language-plaintext highlighter-rouge">day 17</code> + <code class="language-plaintext highlighter-rouge">Submit</code>). Raising <code class="language-plaintext highlighter-rouge">Max steps</code> to <code class="language-plaintext highlighter-rouge">20</code> on MiniWoB datepickers—and <code class="language-plaintext highlighter-rouge">30–50</code> on WebArena—eliminates horizon truncation.</p> <hr> <h2 id="closing-the-loop-from-benchmark-runs-to-training-data">Closing the Loop: From Benchmark Runs to Training Data</h2> <p>Every episode saved to <code class="language-plaintext highlighter-rouge">llm_controller_demo/runs/*.json</code> can be filtered and exported directly from the <strong>Trajectories → BC</strong> tab in three formats:</p> <table> <thead> <tr> <th>Export Format</th> <th>Row Granularity</th> <th>Intended Training Use</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">sft_chat</code></td> <td>1 row per step</td> <td>Multimodal SFT: <code class="language-plaintext highlighter-rouge">system</code> + <code class="language-plaintext highlighter-rouge">user</code> (exact AXTree + 50 px grid JPEG) → <code class="language-plaintext highlighter-rouge">assistant</code> (<code class="language-plaintext highlighter-rouge">&lt;thinking&gt;...&lt;/thinking&gt;&lt;action&gt;...&lt;/action&gt;</code>)</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">obs_action</code></td> <td>1 row per step</td> <td>Classic Behavior Cloning / Decision Transformer with discounted return-to-go $G_t = \sum_{k=t}^{T} \gamma^{k-t} r_k$</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">preference</code></td> <td>1 row per human override</td> <td>DAgger / DPO pairs where <code class="language-plaintext highlighter-rouge">chosen</code> = human-edited action and <code class="language-plaintext highlighter-rouge">rejected</code> = model’s original proposal</td> </tr> </tbody> </table> <h3 id="companion-experiments-in-this-repository">Companion Experiments in This Repository</h3> <p>Beyond <code class="language-plaintext highlighter-rouge">llm_controller_demo/</code>, the <code class="language-plaintext highlighter-rouge">/Users/dc/BrowserGym</code> fork houses three companion research harnesses built on the same BrowserGym stack:</p> <ul> <li> <strong><code class="language-plaintext highlighter-rouge">memory_agent/</code></strong> — CoALA memory ablation (<code class="language-plaintext highlighter-rouge">none</code>, <code class="language-plaintext highlighter-rouge">working</code>, <code class="language-plaintext highlighter-rouge">episodic</code>, <code class="language-plaintext highlighter-rouge">procedural</code> via AWM workflows &amp; Reflexion) on MiniWoB train/test seed splits.</li> <li> <strong><code class="language-plaintext highlighter-rouge">curriculum/</code></strong> — Difficulty-aware RL task curriculum (GRPO / DAPO $p(1-p)$ weighting) comparing <code class="language-plaintext highlighter-rouge">axtree</code>, <code class="language-plaintext highlighter-rouge">som</code> (Set-of-Marks), and raw <code class="language-plaintext highlighter-rouge">pixels</code> modalities.</li> <li> <strong><code class="language-plaintext highlighter-rouge">travel_gym/</code></strong> — Custom SQLite-backed flight-booking sandbox with ground-truth cheapest-fare rewards, working-memory scratchpad notes, and SFT trajectory export.</li> </ul> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Doug Chang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-",
+    title: "",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-projects",
+          title: "projects",
+          description: "Engineering Writeups, Architectures, benchmarks",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Course materials, schedules, and resources for classes taught.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "members of the lab or group",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "dropdown-bookshelf",
+              title: "bookshelf",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/books/";
+              },
+            },{id: "dropdown-blog",
+              title: "blog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{id: "post-a-post-with-plotly-js",
+        
+          title: "a post with plotly.js",
+        
+        description: "this is what included plotly.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/plotly/";
+          
+        },
+      },{id: "post-a-post-with-image-galleries",
+        
+          title: "a post with image galleries",
+        
+        description: "this is what included image galleries could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/photo-gallery/";
+          
+        },
+      },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-a-post-with-tabs",
+        
+          title: "a post with tabs",
+        
+        description: "this is what included tabs in a post could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/tabs/";
+          
+        },
+      },{id: "post-a-post-with-typograms",
+        
+          title: "a post with typograms",
+        
+        description: "this is what included typograms code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/typograms/";
+          
+        },
+      },{id: "post-a-post-that-can-be-cited",
+        
+          title: "a post that can be cited",
+        
+        description: "this is what a post that can be cited looks like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/post-citation/";
+          
+        },
+      },{id: "post-a-post-with-pseudo-code",
+        
+          title: "a post with pseudo code",
+        
+        description: "this is what included pseudo code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/pseudocode/";
+          
+        },
+      },{id: "post-a-post-with-code-diff",
+        
+          title: "a post with code diff",
+        
+        description: "this is how you can display code diffs",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/code-diff/";
+          
+        },
+      },{id: "post-a-post-with-advanced-image-components",
+        
+          title: "a post with advanced image components",
+        
+        description: "this is what advanced image components could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/advanced-images/";
+          
+        },
+      },{id: "post-a-post-with-vega-lite",
+        
+          title: "a post with vega lite",
+        
+        description: "this is what included vega lite code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/vega-lite/";
+          
+        },
+      },{id: "post-a-post-with-geojson",
+        
+          title: "a post with geojson",
+        
+        description: "this is what included geojson code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/geojson-map/";
+          
+        },
+      },{id: "post-a-post-with-echarts",
+        
+          title: "a post with echarts",
+        
+        description: "this is what included echarts code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/echarts/";
+          
+        },
+      },{id: "post-a-post-with-chart-js",
+        
+          title: "a post with chart.js",
+        
+        description: "this is what included chart.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/chartjs/";
+          
+        },
+      },{id: "post-a-post-with-tikzjax",
+        
+          title: "a post with TikZJax",
+        
+        description: "this is what included TikZ code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tikzjax/";
+          
+        },
+      },{id: "post-a-post-with-bibliography",
+        
+          title: "a post with bibliography",
+        
+        description: "an example of a blog post with bibliography",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/post-bibliography/";
+          
+        },
+      },{id: "post-a-post-with-jupyter-notebook",
+        
+          title: "a post with jupyter notebook",
+        
+        description: "an example of a blog post with jupyter notebook",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/jupyter-notebook/";
+          
+        },
+      },{id: "post-a-post-with-custom-blockquotes",
+        
+          title: "a post with custom blockquotes",
+        
+        description: "an example of a blog post with custom blockquotes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/custom-blockquotes/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents-on-a-sidebar",
+        
+          title: "a post with table of contents on a sidebar",
+        
+        description: "an example of a blog post with table of contents on a sidebar",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/sidebar-table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-audios",
+        
+          title: "a post with audios",
+        
+        description: "this is what included audios could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/audios/";
+          
+        },
+      },{id: "post-a-post-with-videos",
+        
+          title: "a post with videos",
+        
+        description: "this is what included videos could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/videos/";
+          
+        },
+      },{id: "post-displaying-beautiful-interactive-tables",
+        
+          title: "displaying beautiful interactive tables",
+        
+        description: "an example of how to use interactive tables in al-folio",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tables/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents",
+        
+          title: "a post with table of contents",
+        
+        description: "an example of a blog post with table of contents",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-giscus-comments",
+        
+          title: "a post with giscus comments",
+        
+        description: "an example of a blog post with giscus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/giscus-comments/";
+          
+        },
+      },{id: "post-یک-نوشتهٔ-راست-چین",
+        
+          title: "یک نوشتهٔ راست‌چین",
+        
+        description: "نمونه‌ای از پشتیبانی زبان‌های راست‌چین",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/rtl/";
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "post-a-post-with-redirect",
+        
+          title: "a post with redirect",
+        
+        description: "you can also redirect to assets like pdf",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/assets/pdf/example_pdf.pdf";
+          
+        },
+      },{id: "post-a-post-with-diagrams",
+        
+          title: "a post with diagrams",
+        
+        description: "an example of a blog post with diagrams",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/diagrams/";
+          
+        },
+      },{id: "post-a-distill-style-blog-post",
+        
+          title: "a distill-style blog post",
+        
+        description: "an example of a distill-style blog post and main elements",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/distill/";
+          
+        },
+      },{id: "post-a-post-with-twitter",
+        
+          title: "a post with twitter",
+        
+        description: "an example of a blog post with twitter",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2020/twitter/";
+          
+        },
+      },{id: "post-a-post-with-disqus-comments",
+        
+          title: "a post with disqus comments",
+        
+        description: "an example of a blog post with disqus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/disqus-comments/";
+          
+        },
+      },{id: "post-a-post-with-math",
+        
+          title: "a post with math",
+        
+        description: "an example of a blog post with some math",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/math/";
+          
+        },
+      },{id: "post-a-post-with-code",
+        
+          title: "a post with code",
+        
+        description: "an example of a blog post with some code",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/code/";
+          
+        },
+      },{id: "post-a-post-with-images",
+        
+          title: "a post with images",
+        
+        description: "this is what included images could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/images/";
+          
+        },
+      },{id: "post-a-post-with-formatting-and-links",
+        
+          title: "a post with formatting and links",
+        
+        description: "march & april, looking forward to summer",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/formatting-and-links/";
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "projects-data-pipeline-part-1-setting-up-crawl-dir",
+          title: 'Data Pipeline Part 1: Setting Up crawl_dir',
+          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part1_dirstructure/";
+            },},{id: "projects-data-pipeline-part-2-pre-ingestion-analysis-amp-deduplication",
+          title: 'Data Pipeline Part 2: Pre-Ingestion Analysis &amp; Deduplication',
+          description: "Pareto concentration, 5-tier whole-file duplicate detection, shingling/MinHash, download provenance, and LPT workflow scheduling",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part2_analysis/";
+            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
+          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
+          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part3_tables/";
+            },},{id: "projects-",
+          title: '',
+          description: "",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part4_figures/";
+            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
+          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
+          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part5_figurespart2/";
+            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
+          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart1/";
+            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
+          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart2/";
+            },},{id: "projects-browsergym-deepseek-automating-miniwob-and-webarena",
+          title: 'BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena',
+          description: "Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_BrowserGym/";
+            },},{id: "projects-project-5",
+          title: 'project 5',
+          description: "a project with a background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_pdf_routing/";
+            },},{id: "projects-project-6",
+          title: 'project 6',
+          description: "a project with no image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_project/";
+            },},{id: "projects-project-7",
+          title: 'project 7',
+          description: "with background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_project/";
+            },},{id: "projects-project-8",
+          title: 'project 8',
+          description: "an other project with a background image and giscus comments",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_project/";
+            },},{id: "projects-project-9",
+          title: 'project 9',
+          description: "another project with an image 🎉",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_project/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/example_pdf.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%79%6F%75@%65%78%61%6D%70%6C%65.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-inspire',
+        title: 'Inspire HEP',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://inspirehep.net/authors/1010907", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=qc6CJjYAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-custom_social',
+        title: 'Custom_social',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.alberteinstein.com/", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

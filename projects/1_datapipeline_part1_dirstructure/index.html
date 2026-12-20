@@ -1,0 +1,661 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Data Pipeline Part 1: Setting Up crawl_dir | Project Page </title> <meta name="author" content="Doug Chang"> <meta name="description" content="Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps"> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dougc333.github.io/projects/1_datapipeline_part1_dirstructure/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Project Page </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/"> </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">submenus </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/books/">bookshelf</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/blog/">blog</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Data Pipeline Part 1: Setting Up crawl_dir</h1> <p class="post-description">Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps</p> </header> <article> <p>** NOT LLM GENERATED</p> <p>Building an immutable batch, SHA-256 directory structure with promotion gates and staging for workflows. The goal of the directory structure for workflow processing is to guarantee reproducibility.</p> <p>An immutable batch (or immutable run) is a processing run(can be in a durable temporal workflow) whose outputs are write-once and never overwritten or edited in place after the run. This is checked into source control and preserved. The goal is to keep track of processing runs with enough documentation to make each run reproducible and to serve as a persistent record for backfilling. Runs are archived and deleted after an expire date.</p> <p>The assumption in this demo is the source documents is in a file system. We download source documents from 2 soureces, www.geha.com and www.uhg.com. The first has ~100pdfs, the second source has 4k pdfs at 500k pages; closer to the scale of a production system. The processing workflows are different for larger scales but the source dir structure is the same.</p> <p>A big challenge is a LLM call is not reproducible. LLM responses are probabilistic. A query generating an error is not guaranteed to be reproducible. Models change weights without notice and go out of service, replaced with more recent and more expensive models.</p> <p>One goal of the workflow is to describe how to replace the LLM call with python code and a spec file. One consistent theme is to replace the source pdf with a html file and use a reACT loop to close the error difference between the source pdf and html file limiting the loops to prevent runaway costs. The loop is stopped on textual or visual difference reaches 0 or ending of loop iteations.</p> <p>NOTE: pdf data downloaded from geha.com and uhg.com.</p> <p>By definition, all pdf content has a layout and a schema. Specifying both layout and schema for a pdf reduces the ambiguity of the query and prevents larger hallucination error.</p> <p>Tables: tables have a layout and schema. A layout if the table doesnt hage clear boundries can be inferrred from contrast or borders. Tables can span multiple page boundaries. If a pdf is segemented into pages a common error is the table on the second page has integers as column headings. The table schema is the rows/column definition. For exaample the num rowx x num columns, the bounding box for the table and the definition of the table columns.</p> <p>Forms by dfinition have a layout and schema. The layout of a form can be specivied by prompt. Th schema is what to fill in the form boxes with.</p> <p>Complex vector graphics: A complex vector graphic has a layout and schema.</p> <p>NOTEL: Every dataset is different. There are 2 steps to success. 1) solve the low level OCR detils first. This does not mean hookup dataset to a commercial service likje unstructured. Those have errors becuase there is no way to specify layout or schema. This repo shows hwo to correct the errors from a commercial service like unstructured.</p> <p>** Directoy Structure: establish a naming convention for the original data. Use crawl_dir/raw/coverage-policies. The first example downloads</p> <p><strong>Source Repository:</strong> <a href="https://github.com/dougc333/geha" rel="external nofollow noopener" target="_blank">github.com/dougc333/geha</a> (<code class="language-plaintext highlighter-rouge">crawl_dir/raw/coverage-policies</code>) <img src="geha_raw.png" alt="App dashboard screenshot"> —</p> <h2 id="directory-structure-for-workflows">Directory Structure for Workflows</h2> <p>The original source data is stored in /crawl_dir. This is the root node and documents are downloaded to a central repository in a bucket or in this case a disk drive. It is important to group documents of the same type in the same location. This speeds up processing, and reduces confusion and classification errors.</p> <p>** State Machines vs. Chunking Grouping by type is usually best done through human obfservation. Point a LLM to this and say cluster them or group similar does not work. The important point in the geha repo is the structure of coverage policies is different than the structure of documents in dental/fedvip. The dental plan and dental benefits guide are state machines for enrollment and plan changes. For enrollment the first state is asking the potential enrollee for a zipcode then using the code returned from a zipcode lookup to retrieve a plan amount. This is a 2 state state machine. This cannot be chunked and put into a vector db. This has to be parsed into a functional state machine. The same for enrollment changes, there is a decision tree which determines if an enrollment change qualifies.<br> (crawl_dir/raw/coverage-policies/, crawl_dir/raw/dental/fedvip)</p> <p>** Reproducible code test/dev <img src="geha_" alt="Data folders"> (<code class="language-plaintext highlighter-rouge">coverage-policies/aa_source_not_consistent</code>) The structure of the infertility policy and interosseous rf policy is different than the other coverage policies. This is important when designing a deterministic python harness code and spec file to replace the LLM call. A LLM call can replace the pdf with a completely accurate html file. To convert N documents using N LLM calls is wasteful. Instead partition each dir to a dev and test set and build the deterministic harness and spec file on the dev set and evaluate on the test set. Test for overfitting and use the python code and spec file as the reproducibiity code to generate the HTML file for the LLM call. This converges faster if simimlar documents are grouped together and the dev/test set are taken from each dir.</p> <p><code class="language-plaintext highlighter-rouge">crawl_dir/</code> solves this by enforcing a <strong>Bronze → Silver → Gold</strong> directory boundary where raw inputs are SHA-256 verified, page splits are content-addressed, processing runs are append-only, and <strong>nothing auto-promotes into production</strong>.</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_cover_architecture-480.webp 480w,/assets/img/datapipeline/part1_cover_architecture-800.webp 800w,/assets/img/datapipeline/part1_cover_architecture-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_cover_architecture.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="crawl_dir canonical architecture and 7 downstream consumers" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> End-to-end <code>crawl_dir</code> lifecycle: immutable <code>raw/</code> PDFs → content-addressed <code>cache/page-splits/</code> → append-only <code>runs/</code> → promotion-gated <code>reviewed/</code> serving 7 downstream consumers via <code>consumer_paths.py</code>. </div> <hr> <h2 id="step-by-step-how-to-create-crawl_dir-from-scratch">Step-by-Step: How to Create <code class="language-plaintext highlighter-rouge">crawl_dir</code> From Scratch</h2> <h3 id="1-create-the-directory-skeleton">1. Create the Directory Skeleton</h3> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">mkdir</span> <span class="nt">-p</span> crawl_dir/<span class="o">{</span>raw,cache/page-splits,runs,reviewed,verified,reports/chunk-noise,stats,coverage_tables,src/models,src/pipeline,tests,examples<span class="o">}</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> crawl_dir/raw/<span class="o">{</span>coverage-policies,medical,dental,forms,research<span class="o">}</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> crawl_dir/reviewed/<span class="o">{</span>coverage-policies,medical,dental<span class="o">}</span>
+</code></pre></div></div> <h3 id="2-pin-your-source-manifest--download-atomically">2. Pin Your Source Manifest &amp; Download Atomically</h3> <p>Record canonical URLs and SHA-256 hashes in <code class="language-plaintext highlighter-rouge">crawl_dir/src/documents.json</code>, then run the atomic downloader:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /Users/dc/geha
+/Users/dc/geha/.venv/bin/python /Users/dc/geha/crawl_dir/src/download_geha_docs.py
+</code></pre></div></div> <p>Every download verifies the allowed HTTPS host, checks PDF magic bytes (<code class="language-plaintext highlighter-rouge">%PDF-</code>), writes atomically, matches SHA-256 against the manifest, skips already-verified files, and writes an audit record to <code class="language-plaintext highlighter-rouge">download_run.json</code>.</p> <h3 id="3-run-an-immutable-extraction-batch">3. Run an Immutable Extraction Batch</h3> <p>Process a single PDF into an immutable run directory:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run python <span class="nt">-m</span> crawl_dir.src.process_document <span class="se">\</span>
+  coverage-policies geha-coverage-policy-bendamustine.pdf <span class="se">\</span>
+  <span class="nt">--document-version</span> 2025-10-01 <span class="se">\</span>
+  <span class="nt">--plan-year</span> 2026
+</code></pre></div></div> <p>Or run/resume the full corpus safely (checkpointed after every document in <code class="language-plaintext highlighter-rouge">runs/&lt;batch-id&gt;.json</code>):</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run python <span class="nt">-m</span> crawl_dir.src.process_all <span class="se">\</span>
+  <span class="nt">--batch-id</span> batch-20261009-all <span class="se">\</span>
+  <span class="nt">--document-version</span> 2026 <span class="se">\</span>
+  <span class="nt">--plan-year</span> 2026
+</code></pre></div></div> <h3 id="4-profile-corpus-noise-before-indexing">4. Profile Corpus Noise Before Indexing</h3> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run python <span class="nt">-m</span> crawl_dir.src.chunk_noise_report <span class="nt">--batch</span> batch-20261009-all
+</code></pre></div></div> <h3 id="5-promote-only-verified-runs-to-reviewed">5. Promote Only Verified Runs to <code class="language-plaintext highlighter-rouge">reviewed/</code> </h3> <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run python -m crawl_dir.src.promote_run &lt;run_dir&gt;
+
+</code></pre></div></div> <p>React UI for human review. This is easier to use and to evaluate pumupdf vs docling and the html/pdf correction loop. The react UI requires 2 commands.</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="nv">PYTHONPATH</span><span class="o">=</span>/Users/dc/geha/coverage_policy_kit/src /Users/dc/geha/.venv/bin/python <span class="nt">-m</span> coverage_policy_kit.server <span class="nt">--pdf-dir</span> /Users/dc/geha/crawl_dir/raw/coverage-policies <span class="nt">--port</span> 8791
+</code></pre></div></div> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /Users/dc/geha/coverage_policy_kit/ui <span class="o">&amp;&amp;</span> npm <span class="nb">install</span> <span class="o">&amp;&amp;</span> npm run dev
+</code></pre></div></div> <hr> <h2 id="subdirectory-by-subdirectory-breakdown">Subdirectory-by-Subdirectory Breakdown</h2> <h3 id="1-raw--immutable-source-pdfs-bronze-layer">1. <code class="language-plaintext highlighter-rouge">raw/</code> — Immutable Source PDFs (Bronze Layer)</h3> <p><code class="language-plaintext highlighter-rouge">raw/</code> holds <strong>only</strong> original multipage PDFs organized into 15 document-family subdirectories (<strong>196 PDFs</strong> total: 54 core SHA-256 pinned GEHA documents, 50 public <code class="language-plaintext highlighter-rouge">advanced_rag</code> cluster PDFs, plus forms, appeals, and research reports such as the 29-page EY/LIMRA study).</p> <p>No single-page splits, Markdown, or OCR files ever live here. Every CLI, MCP tool, and demo UI resolves source paths through <code class="language-plaintext highlighter-rouge">resolve_raw_document(family, filename)</code> in <code class="language-plaintext highlighter-rouge">src/pipeline/artifact_io.py</code>, which enforces a strict <code class="language-plaintext highlighter-rouge">FAMILIES</code> allowlist, blocks <code class="language-plaintext highlighter-rouge">../</code> path traversal, and fails fast if a file’s SHA-256 drifts from the manifest (unless <code class="language-plaintext highlighter-rouge">--allow-changed</code> is passed explicitly).</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_raw_dir-480.webp 480w,/assets/img/datapipeline/part1_raw_dir-800.webp 800w,/assets/img/datapipeline/part1_raw_dir-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_raw_dir.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="raw/ directory structure and path containment" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> <code>crawl_dir/raw/</code>: 196 immutable source PDFs partitioned across 15 families, guarded by SHA-256 manifest verification and <code>resolve_raw_document()</code>. </div> <hr> <h3 id="2-runs--append-only-candidate-runs--visual-qc-lineage">2. <code class="language-plaintext highlighter-rouge">runs/</code> — Append-Only Candidate Runs &amp; Visual QC Lineage</h3> <p><code class="language-plaintext highlighter-rouge">runs/</code> is the working Silver layer (70k artifacts** across batches, including 16,059 JSON manifests/traces, 13,601 Playwright PNG renders, and 10,374 candidate HTML pages). Each execution writes into an isolated directory:</p> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>runs/&lt;family&gt;/&lt;document-id&gt;/&lt;run-id&gt;/
+├── run-manifest.json     # schema_version, plan_year, source_sha256
+├── qc-report.json        # structural + visual verification gate
+├── input/                # immutable source snapshot &amp; source.sha256
+├── pages/page-NNN/       # source.pdf, page.md, page.html, segments/
+├── iterations/           # bounded visual HTML correction attempts (&lt;= 6)
+├── candidate/            # document.md, chunks.jsonl, tables/, page-content.json
+├── events.jsonl          # live SSE / tool execution trace
+└── model-usage.jsonl     # per-call token &amp; cost ledger
+</code></pre></div></div> <p>Derived runs (<code class="language-plaintext highlighter-rouge">process_visual_pages.py</code>) never mutate their parent run; instead, they create a new run directory that records the parent manifest hash. Chunks enforce a soft body budget of 380 tokens and a hard final-input ceiling:</p> \[\text{tokens}(\text{chunk\_body}) \le 380, \qquad \text{tokens}(\text{headers} + \text{chunk\_body}) \le 512\] <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_runs_dir-480.webp 480w,/assets/img/datapipeline/part1_runs_dir-800.webp 800w,/assets/img/datapipeline/part1_runs_dir-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_runs_dir.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="runs/ immutable run layout and real qc-report.json" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> <code>crawl_dir/runs/</code>: append-only run anatomy (left) and a real <code>qc-report.json</code> (right) holding a 50-page policy in <code>needs_visual_review</code> until all 50 pages pass. </div> <hr> <h3 id="3-reviewed--verified--strict-promotion-gate-vs-legacy-audit-trail">3. <code class="language-plaintext highlighter-rouge">reviewed/</code> &amp; <code class="language-plaintext highlighter-rouge">verified/</code> — Strict Promotion Gate vs. Legacy Audit Trail</h3> <p>The single most important rule in <code class="language-plaintext highlighter-rouge">crawl_dir</code> is <strong>zero auto-promotion</strong>:</p> <ul> <li> <p><strong><code class="language-plaintext highlighter-rouge">reviewed/</code> (Production Gold Layer):</strong> Only <code class="language-plaintext highlighter-rouge">promote_run.py</code> and the ReactUI can write here, and only after verifying <code class="language-plaintext highlighter-rouge">qc-report.json</code> (<code class="language-plaintext highlighter-rouge">status == "passed"</code>, <code class="language-plaintext highlighter-rouge">structural_errors == []</code>), confirming every page has <code class="language-plaintext highlighter-rouge">status</code> in <code class="language-plaintext highlighter-rouge">{"matched", "passed"}</code> with integer <code class="language-plaintext highlighter-rouge">final_error_count == 0</code>, and checking that every <code class="language-plaintext highlighter-rouge">final_html</code> and <code class="language-plaintext highlighter-rouge">final_markdown</code> file exists on disk.</p> </li> <li> <p><strong><code class="language-plaintext highlighter-rouge">verified/</code> (Legacy Evidence, 820 files):</strong> Retains earlier verification evidence honestly categorized by scope (across the 54 core PDFs: <strong>1</strong> completely page-verified PDF, <strong>31</strong> table-only vision-verified policies, <strong>1</strong> text/reading-order verified 132-page brochure, and <strong>21</strong> pending). Keeping partial evidence in <code class="language-plaintext highlighter-rouge">verified/</code> prevents unverified layouts from masquerading as gold production data.</p> </li> <li> <p>** <code class="language-plaintext highlighter-rouge">React UI human review vs LLM as Judge</code> ** For larger corpus sizes, LLM as judge is cost effective if using low cost open wieght model or open weight model running on rented GPU. Spp GPU section for benchmark results. LLM as Judge cannot be run straight out of box. It has to be calibrated and constantly tuned.</p> </li> </ul> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_reviewed_verified-480.webp 480w,/assets/img/datapipeline/part1_reviewed_verified-800.webp 800w,/assets/img/datapipeline/part1_reviewed_verified-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_reviewed_verified.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="reviewed/ gold promotion gate vs verified/ legacy evidence" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> <code>reviewed/</code> enforces an explicit deterministic promotion gate; <code>verified/</code> preserves partial/table-only legacy evidence without polluting production indexes. </div> <hr> <h3 id="4-src--orchestration-clis-pipeline-primitives--mcp-server">4. <code class="language-plaintext highlighter-rouge">src/</code> — Orchestration CLIs, Pipeline Primitives &amp; MCP Server</h3> <p><code class="language-plaintext highlighter-rouge">src/</code> contains <strong>34 Python modules</strong> split cleanly between thin CLIs / MCP entrypoints and reusable pipeline modules under <code class="language-plaintext highlighter-rouge">src/pipeline/</code>:</p> <ul> <li> <strong>Entrypoints:</strong> <code class="language-plaintext highlighter-rouge">download_geha_docs.py</code>, <code class="language-plaintext highlighter-rouge">process_document.py</code>, <code class="language-plaintext highlighter-rouge">process_all.py</code>, <code class="language-plaintext highlighter-rouge">process_visual_pages.py</code>, <code class="language-plaintext highlighter-rouge">promote_run.py</code>, <code class="language-plaintext highlighter-rouge">chunk_noise_report.py</code>, <code class="language-plaintext highlighter-rouge">stats_server.py</code>, and <code class="language-plaintext highlighter-rouge">consumer_paths.py</code> (the canonical path resolver imported by all 7 downstream repos).</li> <li> <strong>MCP Server (<code class="language-plaintext highlighter-rouge">ingestion_mcp.py</code>):</strong> Exposes 6 bounded tools (<code class="language-plaintext highlighter-rouge">list_public_pdfs</code>, <code class="language-plaintext highlighter-rouge">download_public_pdf</code>, <code class="language-plaintext highlighter-rouge">ingest_scanned_pdf</code>, <code class="language-plaintext highlighter-rouge">ingest_native_pdf_with_semantic_html_charts</code>, <code class="language-plaintext highlighter-rouge">ingest_pdf_with_figure_specs</code>, <code class="language-plaintext highlighter-rouge">segment_document_page</code>) with preview (<code class="language-plaintext highlighter-rouge">confirm=false</code>) before execution (<code class="language-plaintext highlighter-rouge">confirm=true</code>).</li> <li> <strong>Privacy-Safe Page Routing (<code class="language-plaintext highlighter-rouge">pipeline/page_content.py</code>):</strong> Uses <strong>TypeSafe JEV</strong> to classify every page as <code class="language-plaintext highlighter-rouge">narrative</code>, <code class="language-plaintext highlighter-rouge">table</code>, <code class="language-plaintext highlighter-rouge">figure</code>, <code class="language-plaintext highlighter-rouge">mixed</code>, or <code class="language-plaintext highlighter-rouge">scanned</code> from non-content layout features only—literal page text and table values never leave the machine.</li> <li> <strong>Deterministic Chart Specs (<code class="language-plaintext highlighter-rouge">pipeline/figure_specs.py</code>):</strong> On the 29-page EY/LIMRA report, authored figure specs verified against native PDF text achieved <strong>26 figures, 0 errors in 56–68 s ($0 model cost)</strong> versus 521–878 s and failed QC under VLM correction loops (~10× faster).</li> </ul> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_src_pipeline-480.webp 480w,/assets/img/datapipeline/part1_src_pipeline-800.webp 800w,/assets/img/datapipeline/part1_src_pipeline-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_src_pipeline.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="src/ module layout and CLI commands" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> <code>crawl_dir/src/</code>: 34 Python modules separating CLI/MCP orchestration from deterministic extraction, JEV layout routing, and promotion checks. </div> <hr> <h3 id="5-reports-coverage_tables-stats_app-tests--examples">5. <code class="language-plaintext highlighter-rouge">reports/</code>, <code class="language-plaintext highlighter-rouge">coverage_tables/</code>, <code class="language-plaintext highlighter-rouge">stats_app/</code>, <code class="language-plaintext highlighter-rouge">tests/</code> &amp; <code class="language-plaintext highlighter-rouge">examples/</code> </h3> <p>Before building retrieval indexes, deterministic diagnostics quantify corpus noise across <code class="language-plaintext highlighter-rouge">batch-20261009-all</code> (<strong>54 documents, 1,093 pages, 3,197 chunks</strong>):</p> <ul> <li> <strong>Heavy-tailed document concentration:</strong> Top 10 documents produce <strong>80.7%</strong> of all chunks, scaling near-linearly with page count:</li> </ul> \[N_{\text{chunks}} \propto N_{\text{pages}}^{1.05}\] <ul> <li> <strong>Boilerplate pressure:</strong> Overall boilerplate is <strong>14.4%</strong>, jumping to <strong>24.5%</strong> in <code class="language-plaintext highlighter-rouge">coverage-policies</code> and <strong>36.7%</strong> in short 3–5 page policies (e.g., <code class="language-plaintext highlighter-rouge">"universal approval criteria:"</code> repeats across 31 of 35 policies), with a repeated-line rank-frequency slope of <code class="language-plaintext highlighter-rouge">-0.44</code> (much flatter than Zipf’s <code class="language-plaintext highlighter-rouge">-1.0</code>).</li> <li> <strong>Supporting directories:</strong> <ul> <li> <code class="language-plaintext highlighter-rouge">coverage_tables/</code> (<strong>806 files</strong>): table extraction harnesses, rendered PNGs, and full-page HTML diffs.</li> <li> <code class="language-plaintext highlighter-rouge">stats/</code> + <code class="language-plaintext highlighter-rouge">stats_app/</code>: per-run <code class="language-plaintext highlighter-rouge">chunk-noise.json</code> metrics paired with a Vite/TypeScript dashboard served by <code class="language-plaintext highlighter-rouge">stats_server.py</code>.</li> <li> <code class="language-plaintext highlighter-rouge">tests/</code> (<strong>8 suites</strong>): contract tests for path containment, chunk-noise heuristics, figure specs, JEV fallback, and promotion gates.</li> <li> <code class="language-plaintext highlighter-rouge">examples/</code> + <code class="language-plaintext highlighter-rouge">bugs/</code>: <code class="language-plaintext highlighter-rouge">benefits_document_graph</code> consumer demo and bug-reproduction notebooks.</li> </ul> </li> </ul> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/datapipeline/part1_reports_stats_tables-480.webp 480w,/assets/img/datapipeline/part1_reports_stats_tables-800.webp 800w,/assets/img/datapipeline/part1_reports_stats_tables-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/datapipeline/part1_reports_stats_tables.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Corpus diagnostics, coverage_tables, stats_app, and tests" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> Real <code>reports/chunk-noise/summary.md</code> metrics alongside <code>coverage_tables/</code>, <code>stats_app/</code>, <code>tests/</code>, and <code>examples/</code>. </div> <hr> <h2 id="key-takeaways-for-part-1">Key Takeaways for Part 1</h2> <ol> <li><strong>Separate immutable input (<code class="language-plaintext highlighter-rouge">raw/</code>), reusable compute (<code class="language-plaintext highlighter-rouge">cache/</code>), experimental output (<code class="language-plaintext highlighter-rouge">runs/</code>), and production gold (<code class="language-plaintext highlighter-rouge">reviewed/</code>).</strong></li> <li><strong>Key caches and runs by <code class="language-plaintext highlighter-rouge">source_sha256</code>, never by filename alone.</strong></li> <li><strong>Require a machine-checked <code class="language-plaintext highlighter-rouge">qc-report.json</code> gate before promoting artifacts to downstream RAG consumers.</strong></li> <li> <strong>Profile chunk noise and boilerplate before tuning retrieval</strong>—which directly motivates deduplication and search in Part 2.</li> </ol> <hr> <p><strong>Next:</strong> <a href="/projects/2_datapipeline_part2/">Data Pipeline Part 2: Agentic Deduplication &amp; Agentic Search →</a></p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Doug Chang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-",
+    title: "",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-projects",
+          title: "projects",
+          description: "Engineering Writeups, Architectures, benchmarks",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Course materials, schedules, and resources for classes taught.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "members of the lab or group",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "dropdown-bookshelf",
+              title: "bookshelf",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/books/";
+              },
+            },{id: "dropdown-blog",
+              title: "blog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{id: "post-a-post-with-plotly-js",
+        
+          title: "a post with plotly.js",
+        
+        description: "this is what included plotly.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/plotly/";
+          
+        },
+      },{id: "post-a-post-with-image-galleries",
+        
+          title: "a post with image galleries",
+        
+        description: "this is what included image galleries could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/photo-gallery/";
+          
+        },
+      },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-a-post-with-tabs",
+        
+          title: "a post with tabs",
+        
+        description: "this is what included tabs in a post could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/tabs/";
+          
+        },
+      },{id: "post-a-post-with-typograms",
+        
+          title: "a post with typograms",
+        
+        description: "this is what included typograms code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/typograms/";
+          
+        },
+      },{id: "post-a-post-that-can-be-cited",
+        
+          title: "a post that can be cited",
+        
+        description: "this is what a post that can be cited looks like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/post-citation/";
+          
+        },
+      },{id: "post-a-post-with-pseudo-code",
+        
+          title: "a post with pseudo code",
+        
+        description: "this is what included pseudo code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/pseudocode/";
+          
+        },
+      },{id: "post-a-post-with-code-diff",
+        
+          title: "a post with code diff",
+        
+        description: "this is how you can display code diffs",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/code-diff/";
+          
+        },
+      },{id: "post-a-post-with-advanced-image-components",
+        
+          title: "a post with advanced image components",
+        
+        description: "this is what advanced image components could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/advanced-images/";
+          
+        },
+      },{id: "post-a-post-with-vega-lite",
+        
+          title: "a post with vega lite",
+        
+        description: "this is what included vega lite code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/vega-lite/";
+          
+        },
+      },{id: "post-a-post-with-geojson",
+        
+          title: "a post with geojson",
+        
+        description: "this is what included geojson code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/geojson-map/";
+          
+        },
+      },{id: "post-a-post-with-echarts",
+        
+          title: "a post with echarts",
+        
+        description: "this is what included echarts code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/echarts/";
+          
+        },
+      },{id: "post-a-post-with-chart-js",
+        
+          title: "a post with chart.js",
+        
+        description: "this is what included chart.js code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/chartjs/";
+          
+        },
+      },{id: "post-a-post-with-tikzjax",
+        
+          title: "a post with TikZJax",
+        
+        description: "this is what included TikZ code could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tikzjax/";
+          
+        },
+      },{id: "post-a-post-with-bibliography",
+        
+          title: "a post with bibliography",
+        
+        description: "an example of a blog post with bibliography",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/post-bibliography/";
+          
+        },
+      },{id: "post-a-post-with-jupyter-notebook",
+        
+          title: "a post with jupyter notebook",
+        
+        description: "an example of a blog post with jupyter notebook",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/jupyter-notebook/";
+          
+        },
+      },{id: "post-a-post-with-custom-blockquotes",
+        
+          title: "a post with custom blockquotes",
+        
+        description: "an example of a blog post with custom blockquotes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/custom-blockquotes/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents-on-a-sidebar",
+        
+          title: "a post with table of contents on a sidebar",
+        
+        description: "an example of a blog post with table of contents on a sidebar",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/sidebar-table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-audios",
+        
+          title: "a post with audios",
+        
+        description: "this is what included audios could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/audios/";
+          
+        },
+      },{id: "post-a-post-with-videos",
+        
+          title: "a post with videos",
+        
+        description: "this is what included videos could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/videos/";
+          
+        },
+      },{id: "post-displaying-beautiful-interactive-tables",
+        
+          title: "displaying beautiful interactive tables",
+        
+        description: "an example of how to use interactive tables in al-folio",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/tables/";
+          
+        },
+      },{id: "post-a-post-with-table-of-contents",
+        
+          title: "a post with table of contents",
+        
+        description: "an example of a blog post with table of contents",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2023/table-of-contents/";
+          
+        },
+      },{id: "post-a-post-with-giscus-comments",
+        
+          title: "a post with giscus comments",
+        
+        description: "an example of a blog post with giscus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/giscus-comments/";
+          
+        },
+      },{id: "post-یک-نوشتهٔ-راست-چین",
+        
+          title: "یک نوشتهٔ راست‌چین",
+        
+        description: "نمونه‌ای از پشتیبانی زبان‌های راست‌چین",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2022/rtl/";
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "post-a-post-with-redirect",
+        
+          title: "a post with redirect",
+        
+        description: "you can also redirect to assets like pdf",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/assets/pdf/example_pdf.pdf";
+          
+        },
+      },{id: "post-a-post-with-diagrams",
+        
+          title: "a post with diagrams",
+        
+        description: "an example of a blog post with diagrams",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/diagrams/";
+          
+        },
+      },{id: "post-a-distill-style-blog-post",
+        
+          title: "a distill-style blog post",
+        
+        description: "an example of a distill-style blog post and main elements",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2021/distill/";
+          
+        },
+      },{id: "post-a-post-with-twitter",
+        
+          title: "a post with twitter",
+        
+        description: "an example of a blog post with twitter",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2020/twitter/";
+          
+        },
+      },{id: "post-a-post-with-disqus-comments",
+        
+          title: "a post with disqus comments",
+        
+        description: "an example of a blog post with disqus comments",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/disqus-comments/";
+          
+        },
+      },{id: "post-a-post-with-math",
+        
+          title: "a post with math",
+        
+        description: "an example of a blog post with some math",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/math/";
+          
+        },
+      },{id: "post-a-post-with-code",
+        
+          title: "a post with code",
+        
+        description: "an example of a blog post with some code",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/code/";
+          
+        },
+      },{id: "post-a-post-with-images",
+        
+          title: "a post with images",
+        
+        description: "this is what included images could look like",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/images/";
+          
+        },
+      },{id: "post-a-post-with-formatting-and-links",
+        
+          title: "a post with formatting and links",
+        
+        description: "march & april, looking forward to summer",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2015/formatting-and-links/";
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "projects-data-pipeline-part-1-setting-up-crawl-dir",
+          title: 'Data Pipeline Part 1: Setting Up crawl_dir',
+          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part1_dirstructure/";
+            },},{id: "projects-data-pipeline-part-2-pre-ingestion-analysis-amp-deduplication",
+          title: 'Data Pipeline Part 2: Pre-Ingestion Analysis &amp; Deduplication',
+          description: "Pareto concentration, 5-tier whole-file duplicate detection, shingling/MinHash, download provenance, and LPT workflow scheduling",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part2_analysis/";
+            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
+          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
+          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part3_tables/";
+            },},{id: "projects-",
+          title: '',
+          description: "",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part4_figures/";
+            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
+          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
+          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part5_figurespart2/";
+            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
+          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart1/";
+            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
+          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart2/";
+            },},{id: "projects-browsergym-deepseek-automating-miniwob-and-webarena",
+          title: 'BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena',
+          description: "Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_BrowserGym/";
+            },},{id: "projects-project-5",
+          title: 'project 5',
+          description: "a project with a background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_pdf_routing/";
+            },},{id: "projects-project-6",
+          title: 'project 6',
+          description: "a project with no image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_project/";
+            },},{id: "projects-project-7",
+          title: 'project 7',
+          description: "with background image",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_project/";
+            },},{id: "projects-project-8",
+          title: 'project 8',
+          description: "an other project with a background image and giscus comments",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_project/";
+            },},{id: "projects-project-9",
+          title: 'project 9',
+          description: "another project with an image 🎉",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_project/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/example_pdf.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%79%6F%75@%65%78%61%6D%70%6C%65.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-inspire',
+        title: 'Inspire HEP',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://inspirehep.net/authors/1010907", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=qc6CJjYAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-custom_social',
+        title: 'Custom_social',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.alberteinstein.com/", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
