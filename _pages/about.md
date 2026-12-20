@@ -1,7 +1,7 @@
 ---
 layout: about
 title: about
-permalink: https://dougc333.github.io/
+permalink: /
 subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
 
 profile:
