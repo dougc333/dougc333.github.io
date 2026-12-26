@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Data Pipeline Part 4: Verification, Audit Trails & RAG Indexing"
+title: "Data Pipeline Part 6_2: Verification, Audit Trails & RAG Indexing"
 description: Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps
 img: assets/img/datapipeline/part4_cover.png
 importance: 4

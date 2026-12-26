@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Data Pipeline Part 4: Form Spec compiler
-description: Forms come in groups. Deterministic code for form box layout coordinates, run python guardrails to establish bounds and extract after compiler charcterized and layout verified. 
+title: "Data Pipeline Part 4: LLM Figure Parsing"
+description: Figures are histograms, line charts, pie charts, any figure which conveys information. The suprising find is figure can be converted to tables. 
 img: assets/img/datapipeline/part4_cover.png
 importance: 4
 category: data pipelines
@@ -9,6 +9,15 @@ math: true
 toc:
   sidebar: left
 ---
+
+
+
+
+* Failed Unstructured Parse Cant parse histogram correctly
+
+
+
+
 
 Figures are vector objects inside the PDF. Thay can be image only or vector drawings. Each corpus is different and has different examples of pdf content. Most Figures can be converted to HTML and extraccted. After extraction figures in this particular corpus can be converted to tables. 
 
@@ -19,5 +28,4 @@ A correct parse should yield a table. A histogram, a pie chart, gauge figures ca
 
 
 
-**Source Repository:** [github.com/dougc333/geha](https://github.com/dougc333/geha/document_ingestion_workflow) (`document_ingestion_workflow/`)
 
