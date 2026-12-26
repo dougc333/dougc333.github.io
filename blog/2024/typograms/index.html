@@ -540,9 +540,9 @@ ninja.data = [{
             },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
           title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
           description: "",
-          section: "News",},{id: "projects-data-pipeline-part-1-immutable-dirs-and-promotion-gates",
-          title: 'Data Pipeline Part 1: Immutable dirs and Promotion gates.',
-          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream RAG, MCP, and evaluation apps. This prevents lost runs, forces all runs to be saved for experiment result persistence. Promotion gates after human review in a React App. This makes the pdf processing reliable and verifies the data drift.",
+          section: "News",},{id: "projects-data-pipeline-part-1-directory-structure-and-promotion-gates",
+          title: 'Data Pipeline Part 1: Directory Structure and Promotion gates.',
+          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream Search, MCP Servers, tools and agentic apps. This prevents lost metadata, corruption of source data, less adminstrative burden for version control by establishing all runs to be saved. Promotion gates after review is the gold medal. Bronze is the downloaded source file, the original provided data. Silver is processed data ready for LLM as a judge review or human review.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part1_dirstructure/";
             },},{id: "projects-data-pipeline-part-2-pre-ingestion-analysis-amp-deduplication",
@@ -550,28 +550,28 @@ ninja.data = [{
           description: "Pareto concentration, 5-tier whole-file duplicate detection, shingling/MinHash, download provenance, and LPT workflow scheduling",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part2_analysis/";
-            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
-          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
-          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+            },},{id: "projects-data-pipeline-table-ingestion-part-3-llm-table-parsing-and-spec-files",
+          title: 'Data Pipeline Table Ingestion Part 3: LLM Table parsing and spec files',
+          description: "A PDF image sent to a LLM for table extraction requires a layout context and schema context to reduce hallucination. Replace LLM calls with python harness code and spec files for reproducibility.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part3_tables/";
-            },},{id: "projects-",
-          title: '',
-          description: "",
+            },},{id: "projects-data-pipeline-part-4-llm-figure-parsing",
+          title: 'Data Pipeline Part 4: LLM Figure Parsing',
+          description: "Figures are histograms, line charts, pie charts, any figure which conveys information. The suprising find is figure can be converted to tables.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part4_figures/";
-            },},{id: "projects-data-pipeline-part-3-reproducible-ingestion-of-text-tables-and-figures",
-          title: 'Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures',
-          description: "Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts",
+            },},{id: "projects-data-pipeline-part-5-forms",
+          title: 'Data Pipeline Part 5: Forms',
+          description: "Forms",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part5_figurespart2/";
-            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
-          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
-          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
+            },},{id: "projects-data-pipeline-part-4-llm-form-parsing",
+          title: 'Data Pipeline Part 4: LLM Form Parsing',
+          description: "Parsing of Forms using LLM requests/responses.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part6_formspart1/";
-            },},{id: "projects-data-pipeline-part-4-verification-audit-trails-amp-rag-indexing",
-          title: 'Data Pipeline Part 4: Verification, Audit Trails &amp; RAG Indexing',
+            },},{id: "projects-data-pipeline-part-6-2-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 6_2: Verification, Audit Trails &amp; RAG Indexing',
           description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG & MCP apps",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_datapipeline_part6_formspart2/";
