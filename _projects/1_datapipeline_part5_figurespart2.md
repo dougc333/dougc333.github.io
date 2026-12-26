@@ -1,29 +1,14 @@
 ---
 layout: page
-title: "Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures"
-description: Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts
-img: assets/img/datapipeline/part3_cover.png
+title: "Data Pipeline Part 5: Forms"
+description: Forms
+img: assets/img/datapipeline/part4_cover.png
 importance: 3
 category: data pipelines
 math: true
 toc:
   sidebar: left
 ---
-
-**Source Repository:** [github.com/dougc333/geha](https://github.com/dougc333/geha) (`document_ingestion_workflow/`, `crawl_dir/`, `coverage_policy_kit/`)
-
----
-
-## Deterministic Harnesses + Spec Files Beat Repeated LLM Calls
-
-A LLM call is **not reproducible**. Even at `temperature = 0`, a model call that works today can drift when weights are updated at the source without user notifications, model changes because of security, Presedential Orders, cost, or prompts interact differently with an edge-case layout. 
-
-Commercial parsing APIs (Unstructured, LlamaParse) still produce errors. such as 
-1) silent column shifts on dense forms, inability to deal with blank values in row positions 
-2) replacing column headers with pandas integers in cross-page table boundaries 
-3) and fail to convert Ernst and Young pdf histogram figures annotated with text to parsed figures. All commercial sw fails on these coimplex graphics rich cases where there is text annotations. A LLM call to create a HTML looped limit 3times to prevent cost explosion fixes this. Extracting from a visually equivalent HTML page fixes all parsing errors and is reproducible and archivable. Adding a spec file and python code removes the dependence on LLMs.  
-
-**The real cost of a document pipeline is the 1-year backfill cost, not a single run.** Re-running a multi-pass Vision LLM loop across hundreds of PDFs every time you change chunking or metadata explodes both cost and variance:
 
 
 

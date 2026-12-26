@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Data Pipeline Part 3: Reproducible Ingestion of Text, Tables, and Figures"
-description: Replacing fragile, non-reproducible LLM parsing calls with deterministic Python harnesses, layout+schema spec files, and bounded visual recovery loops across tables, dense forms, and charts
+title: "Data Pipeline Table Ingestion Part 3: LLM Table parsing and spec files"
+description: A PDF image sent to a LLM for table extraction requires a layout context and schema context to reduce hallucination. Replace LLM calls with python harness code and spec files for reproducibility. 
 img: assets/img/datapipeline/part3_cover.png
 importance: 3
 category: data pipelines
@@ -11,13 +11,73 @@ toc:
 ---
 
 
+# Table Pipelines
+There are 2 types of table pipelines
+# scanned-page-html-correction pipeline 
+the LLM reads the source PDF and produces candidate/tables/table-001.json (headers + rows) and table-001.html (rendered).
+# pymupdf pipeline
 
-LLM As judge coputer use: 
+Table extraction can be handled without a LLM call for simple PDFs. If the pdf has embedded text in it, the table borders can be inferred using 
+
+
+* Garbled Revision Date
+
+10/10 page.md (garbled — from the cached LLM extraction, chunk-0002 in chunks.old.jsonl):
+
+```text
+Original Effective Date:
+
+12/5/2022
+
+12/5/2022; 11/7/2023; 4/25/2024; 9/24/2024; 11/4/2024; 10/1/2025
+
+Revision Date(s):
+
+10/1/2025
+
+Review Date:
+```
+
+
+{% include figure.liquid loading="eager" path="assets/img/datapipeline/date_errors.png" title="Example image" class="img-fluid rounded z-depth-1" zoomable=true %}
+
+
+
+The 10/10 run used a stale cached LLM extraction (split_cache_hit: true). That cached extraction had already mis-assigned the revision dates to the wrong label. 
+
+The final.html is a correct render of page.md in both cases 
+
+The renderer itself
+The final.html is Docling's HTML output. The bendamustine runs don't ship their own renderer script — the Docling HTML Serializer does the conversion. (A different coverage-policies run — aa_source_not_consistent--geha-coverage-policy-infertility-services — uses per-page renderers/page_001.py → spec_runtime.py, a deterministic spec-to-HTML renderer with its own document-style.json, but that's a separate pipeline with different CSS, not the Docling style used here.)
+
+11/20 page.md (correct — from native_pdf_text_structure):
+
+The 11/20 run did a fresh deterministic extraction with native_pdf_text_structure (a PyMuPDF-based structural text extractor), which correctly preserved the label/value pairing from the PDF.
+
+```text
+Original Effective Date: 12/5/2022
+
+Revision Date(s): 12/5/2022; 11/7/2023; 4/25/2024; 9/24/2024; 11/4/2024; 10/1/2025
+
+Review Date: 10/1/2025
+```
+
+{% include figure.liquid loading="eager" path="assets/img/datapipeline/date_correct.png" title="Example image" class="img-fluid rounded z-depth-1" zoomable=true %}
+
+
+* Table Header Error
+Some software packages turn a multipage pdf into single page pdfs causing tables to cross page boundaries. This has the effect of a headerless table and the software will insert integers for column names: 
+
+
+{% include figure.liquid loading="eager" path="assets/img/datapipeline/part2_datapipeline_header_error.png" title="Example image" class="img-fluid rounded z-depth-1" zoomable=true %}
+
+To fix this: 
 
 
 
 
-Replacing with harness and spec file: 
+
+* Harness and spec file: 
 
 Adds coverage_policy_kit/judge/:
 
@@ -30,8 +90,6 @@ Result on the current corpus: 258 pages, 35 documents, about 68 s. 34 documents 
 
 Rejected: 
 
-
-
 Seven pages were rejected, all in geha-coverage-policy-infertility-services-20261231. That is the only rejected document, and it has 50 pages.
 
 Page	Verdict	Why
@@ -40,18 +98,6 @@ Page	Verdict	Why
 1, 31	unresolved	Docling sees a table the extractor missed
 
 
-
-
-
-
-
-
-
-
-
-**Source Repository:** [github.com/dougc333/geha](https://github.com/dougc333/geha/document_ingestion_workflow) (`document_ingestion_workflow/`, `crawl_dir/`, `coverage_policy_kit/`)
-
----
 
 ## Deterministic Harnesses + Spec Files Beat Repeated LLM Calls
 
@@ -110,4 +156,3 @@ Most PDF bytes are plain text, where PyMuPDF and Docling (`do_ocr=False`) alread
 ---
 
 ## 1. Table Ingestion: Native Harnesses vs. 1-Time OCR Compilation
-
