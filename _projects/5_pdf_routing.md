@@ -1,10 +1,10 @@
 ---
 layout: page
-title: project 5
-description: a project with a background image
-img: assets/img/1.jpg
-importance: 3
-category: fun
+title: "PDF Routing: Code First, OCR Only Where Needed"
+description: How 35 GEHA coverage-policy PDFs split into 33 that plain code reads and 2 that need OCR
+img: assets/img/datapipeline/part3_cover_ingestion.png
+importance: 5
+category: data pipelines
 ---
 
 Across the 35 curated GEHA coverage-policy PDFs (258 pages), PyMuPDF preflight immediately separates the corpus into two tracks:
