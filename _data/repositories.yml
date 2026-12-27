@@ -1,14 +1,10 @@
 github_users:
-  - torvalds
-  - alshedivat
+  - dougc333
 
 repo_description_lines_max: 2
 
 github_repos:
-  - alshedivat/al-folio
-  - jekyll/jekyll
-  - twbs/bootstrap
-  - jquery/jquery
-  - FortAwesome/Font-Awesome
-  - mathjax/MathJax
-  - jpswalsh/academicons
+  - dougc333/united
+  - dougc333/geha
+  - dougc333/cs224r
+  - dougc333/BrowserGym

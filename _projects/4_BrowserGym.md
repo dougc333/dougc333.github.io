@@ -4,7 +4,7 @@ title: "BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena"
 description: Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export
 img: assets/img/browsergym/browsergym_cover.png
 importance: 1
-category: Browser Automation
+category: agent harnesses
 math: true
 toc:
   sidebar: left

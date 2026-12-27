@@ -1,4 +1,5 @@
 ---
+published: false # al-folio example page: not on the site until it has real content
 layout: cv
 permalink: /cv/
 title: CV
