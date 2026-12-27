@@ -7,6 +7,8 @@ The source of my portfolio site: **<https://dougc333.github.io>**
 | [Data pipelines](https://dougc333.github.io/projects/)                     | A series on turning large PDF collections into checked data: deduplication, tables, figures, forms, Office files |
 | [BrowserGym × DeepSeek](https://dougc333.github.io/projects/4_BrowserGym/) | A language model that drives a real browser through MiniWoB++ tasks                                              |
 | [CS224R](https://github.com/dougc333/cs224r#readme)                        | Reinforcement learning notes with videos: imitation learning, MuJoCo MPC, DQN, offline RL                        |
+| [CS230](https://dougc333.github.io/projects/7_cs230/)                      | Deep learning course project: detecting duplicate Quora questions, with the report and notebooks                 |
+| [CS142](https://github.com/dougc333/cs142)                                 | Web applications: CSS, JavaScript, a date picker without a framework                                             |
 
 ## Code
 
