@@ -16,6 +16,15 @@ latest_posts:
 
 Projects on turning large PDF collections into data that can be searched and checked, on running language models as agents, and on reinforcement learning. The write-ups show how each part works and what was measured.
 
+## Live demos
+
+Read-only demos built from public GEHA health plan documents. They are not GEHA websites. [All four on one page](https://dougc333.github.io/geha/).
+
+- [Corpus](https://dougc333.github.io/geha/corpus/): every stage from PDF to searchable text, with each page beside its extracted text. Not all of it has been approved, and the site says which parts.
+- [Document ingestion](https://dougc333.github.io/geha/document-ingestion/): replays saved runs that turn PDFs into checked text and tables.
+- [Enrollment agent](https://dougc333.github.io/geha/enrollment-agent/): plays recorded chats about dental plan enrollment.
+- [Eligibility simulator](https://dougc333.github.io/geha/simulator/): checks who can enroll against rules written in Lean.
+
 ## Data pipelines
 
 A series on turning health plan documents into reliable data, from raw files to search:
