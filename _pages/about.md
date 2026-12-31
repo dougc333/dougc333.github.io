@@ -29,6 +29,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 
 - [Prompt guardrails to prevent hallucination]({% link _projects/9_agentic_prompt_guardrails.md %})
 - [Hard guardrails and Lean for policy documents]({% link _projects/9_agentic_lean_guardrails.md %})
+- [OCR forms schema error: example in BOL with PaddlePaddle OCR]({% link _projects/9_agentic_ocr_schema_error.md %})
 - [Schema and layout in document understanding]({% link _projects/9_agentic_schema_layout.md %})
 - [Case study: ingesting 500k pages as a proxy for 1M+]({% link _projects/9_agentic_500k_pages.md %})
 - [Policy documents as state machines, not chunks]({% link _projects/9_agentic_policy_state_machines.md %})
@@ -42,6 +43,8 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Generating dev and test sets with an LLM]({% link _projects/9_agentic_dev_test_sets.md %})
 - [Replacing LLM calls with deterministic code]({% link _projects/9_agentic_deterministic_code.md %})
 - [Why and how to build your own harness]({% link _projects/9_agentic_own_harness.md %})
+- [How to visualize and review the Lean states of your policy document]({% link _projects/9_agentic_lean_review.md %})
+- [How to specify layout and schema for PDF pages with embedded text and tables, without LLMs]({% link _projects/9_agentic_pdf_specs.md %})
 
 ## Data pipelines
 
