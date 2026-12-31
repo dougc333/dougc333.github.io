@@ -80,6 +80,8 @@ It doesn't guess which container the 20 belongs to.
 
 {% include figure.liquid path="assets/img/agentic/bol-rows-fixed.png" title="The cargo table rebuilt with two rows" class="img-fluid rounded z-depth-1" zoomable=true %}
 
+<div class="caption">A preview of the page rebuilt with one row for each container.</div>
+
 I ran the same code on the text of both broken outputs. **Both gave the same two rows,** and both are right:
 
 | Container   | Packages | Goods        | HS code  | Set temp |    Weight |
@@ -99,7 +101,7 @@ For the second parser, the code first puts its four rows back together, column b
 
 ## What the test runs showed
 
-The form went through the whole pipeline 14 times. Two of the lessons:
+There are 14 saved runs of this form through the whole pipeline. Two of the lessons:
 
 **A text check doesn't see lost rows.** In one run every word was right, and all the fields were right too. But the page we built showed the cargo as one block for each column, just as Unstructured did. A model that compared the picture of the page with the original wrote that the rows "no longer align". Check the words, the fields **and** the page.
 
