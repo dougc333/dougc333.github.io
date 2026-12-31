@@ -57,3 +57,14 @@ Before the spec files, 99 tables went to a model.
 In 43 tables these two checks caught every mistake planted on purpose: changed digits, swapped numbers, shifted headers, an invented note, a dropped row. They need the PDF's own text, so a scanned table still goes to a person.
 
 [The code](https://github.com/dougc333/geha/tree/main/temporal_crawler) · [Forms](https://github.com/dougc333/geha/tree/main/PDF_processing/bill_lading)
+
+{% assign more = site.posts | where: "topic", "schema_layout" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

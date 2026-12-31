@@ -47,3 +47,14 @@ The line check is done before any model is called, so a wrong box fails at no co
 Read block by block, Claude Opus 5.5 and GPT-4o each got all 79 fields right on one page. I haven't yet run the same page in one piece with the same scoring, so there is no number for how much splitting helps.
 
 [The code](https://github.com/dougc333/geha/tree/main/PDF_processing/bill_lading) · [Layout and schema]({% link _projects/9_agentic_schema_layout.md %}) · [Finding the boxes]({% link _projects/9_agentic_bounding_boxes.md %})
+
+{% assign more = site.posts | where: "topic", "recursive_boxes" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

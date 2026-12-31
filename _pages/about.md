@@ -35,6 +35,13 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Automating bounding box detection with LLMs]({% link _projects/9_agentic_bounding_boxes.md %})
 - [Recursive bounding boxes: validating layout and schema]({% link _projects/9_agentic_recursive_boxes.md %})
 - [Fine-tuning embeddings and rerankers: is it worth it?]({% link _projects/9_agentic_finetuning_retrieval.md %})
+- [The three RAG pipeline errors]({% link _projects/9_agentic_rag_errors.md %})
+- [Multi-hop email search vs beam search and MCTS]({% link _projects/9_agentic_multihop_search.md %})
+- [Ingesting Word, Excel and PowerPoint files]({% link _projects/9_agentic_office_formats.md %})
+- [Case study: Dealroom, a hard benchmark and a poor tuning target]({% link _projects/9_agentic_dealroom_benchmark.md %})
+- [Generating dev and test sets with an LLM]({% link _projects/9_agentic_dev_test_sets.md %})
+- [Replacing LLM calls with deterministic code]({% link _projects/9_agentic_deterministic_code.md %})
+- [Why and how to build your own harness]({% link _projects/9_agentic_own_harness.md %})
 
 ## Data pipelines
 

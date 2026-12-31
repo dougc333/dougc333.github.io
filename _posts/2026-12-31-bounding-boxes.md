@@ -1,0 +1,30 @@
+---
+layout: post
+title: "Automating Bounding Box Detection with LLMs: Details"
+date: 2026-12-31
+description: "More data, images and notes."
+tags: agentic-programming
+topic: bounding_boxes # links this post from its topic page, don't change
+---
+
+This adds detail to [Automating Bounding Box Detection with LLMs]({% link _projects/9_agentic_bounding_boxes.md %}).
+
+## What happened
+
+Write here.
+
+## Data
+
+| Case | Result |
+| ---- | -----: |
+| Name |      0 |
+
+## Images
+
+Upload the picture to `assets/img/agentic/`, then put its name in this line and remove the backticks:
+
+`{% raw %}{% include figure.liquid path="assets/img/agentic/NAME.png" title="What it shows" class="img-fluid rounded z-depth-1" zoomable=true %}{% endraw %}`
+
+## What I learned
+
+Write here.

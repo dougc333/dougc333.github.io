@@ -68,3 +68,14 @@ A fine-tuned reranker could win 38 questions at the very most.
 4. Whole documents are set aside for testing, and the gain holds over several runs.
 
 If one of these is missing, do that first. [The test](https://github.com/dougc333/geha/tree/main/finetuning) · [The search comparison](https://github.com/dougc333/dealroom/tree/main/search_app)
+
+{% assign more = site.posts | where: "topic", "finetuning_retrieval" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

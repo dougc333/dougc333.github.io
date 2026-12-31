@@ -38,3 +38,14 @@ The agent invented no filenames in the two later runs. It invented other things,
 | Don't drop the task when chat is cut | Can't be asked | Keep the task in place                            |
 
 Use the prompt to make mistakes rarer, and code to stop the ones that are left. [How the filename was invented]({% link _projects/5_agent_hallucinations.md %}).
+
+{% assign more = site.posts | where: "topic", "prompt_guardrails" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

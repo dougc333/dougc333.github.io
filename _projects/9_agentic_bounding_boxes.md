@@ -41,3 +41,14 @@ So keep the best attempt, not the last one, and stop after a fixed number. [More
 Boxes from a model stay proposals until they pass the check or a person approves them. A scanned page has no words to compare, so it always goes to a person.
 
 [The code](https://github.com/dougc333/geha/tree/main/bounding_box)
+
+{% assign more = site.posts | where: "topic", "bounding_boxes" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

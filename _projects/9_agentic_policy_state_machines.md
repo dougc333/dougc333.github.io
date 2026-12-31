@@ -46,3 +46,14 @@ One guide usually needs all three, so sort by section and not by file.
 The state machine is only as good as the facts it is given. The rules can be right and the member misunderstood, so reading the message needs its own tests. I haven't measured this against a chunk-based version of the same chatbot.
 
 [See recorded chats](https://dougc333.github.io/geha/enrollment-agent/) · [The code](https://github.com/dougc333/geha/tree/main/dspy_dental_chatbot)
+
+{% assign more = site.posts | where: "topic", "policy_state_machines" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

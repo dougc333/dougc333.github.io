@@ -51,3 +51,14 @@ A person has checked 102 directory pages, and 100 were correct. That is a small 
 - **Set the stopping rule before the experiment.**
 
 At 87 pages a second, a million pages like these would take a little over 3 hours. That is arithmetic, not a test, and it only holds if the layouts repeat as much as they do here.
+
+{% assign more = site.posts | where: "topic", "500k_pages" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}

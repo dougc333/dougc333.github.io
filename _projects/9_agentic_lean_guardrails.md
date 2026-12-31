@@ -38,3 +38,14 @@ The rate tables show why checking everything is worth it. A test of 41,947 ZIP c
 - **Whether the chatbot understood the member.** In 336 test chats about life events, 12 answers were wrong, all from three stories. The mistake was in reading the message, before any rule applied.
 
 So the model only turns words into facts. The rules decide.
+
+{% assign more = site.posts | where: "topic", "lean_guardrails" %}
+{% if more.size > 0 %}
+
+## More on this topic
+
+{% for post in more %}
+
+- [{{ post.title }}]({{ post.url | relative_url }})
+  {% endfor %}
+  {% endif %}
