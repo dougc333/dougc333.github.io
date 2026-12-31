@@ -29,6 +29,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 
 - [Prompt guardrails to prevent hallucination]({% link _projects/9_agentic_prompt_guardrails.md %})
 - [Hard guardrails and Lean for policy documents]({% link _projects/9_agentic_lean_guardrails.md %})
+- [OCR forms schema error: example in BOL with PaddlePaddle OCR]({% link _projects/9_agentic_ocr_schema_error.md %})
 - [Schema and layout in document understanding]({% link _projects/9_agentic_schema_layout.md %})
 - [Case study: ingesting 500k pages as a proxy for 1M+]({% link _projects/9_agentic_500k_pages.md %})
 - [Policy documents as state machines, not chunks]({% link _projects/9_agentic_policy_state_machines.md %})

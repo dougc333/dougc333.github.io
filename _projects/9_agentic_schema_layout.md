@@ -1,41 +1,40 @@
 ---
 layout: page
 title: "Schema and Layout in Document Understanding"
-description: "Layout says where things are, schema says what they mean. Give both to the model, and check both afterwards."
+description: "Layout says where things are, schema says what they mean. A table can have a perfect layout and still be useless."
 img: assets/img/datapipeline/part3_cover_ingestion.png
-importance: 3
+importance: 3.5
 category: agentic programming
 ---
 
 Every page has a layout and a schema.
 
 - **Layout** is where things are: boxes, rows, columns, reading order.
-- **Schema** is what they mean: this box is the shipper, this column is a price in millions.
-
-Most extraction errors come from asking a model for one and leaving it to guess the other.
+- **Schema** is what they mean: this column is a billing code, this number is in millions.
 
 | Content | Layout                                   | Schema                                            |
 | ------- | ---------------------------------------- | ------------------------------------------------- |
 | Text    | Reading order, headings, page footers    | Sections, lists, links                            |
 | Tables  | Table box, column edges, merged cells    | Headers, units, number of columns and rows        |
-| Forms   | Blocks and cells, printed lines          | Field names, and the pattern of each value        |
 | Figures | Figure box with title, legend and source | Chart type, series, categories and printed values |
 
-## Reading every character isn't enough
+## Right layout, lost schema
 
-A bill of lading with 79 fields was read by three engines. All three found every expected text. Then each field had to be right **as its own field**:
+{% include figure.liquid path="assets/img/datapipeline/part2_datapipeline_header_error.png" title="A table whose headers became 0, 1 and 2" class="img-fluid rounded z-depth-1" zoomable=true %}
 
-| Engine          | Text found | Right as a field |
-| --------------- | ---------: | ---------------: |
-| Claude Opus 5.5 |      79/79 |            79/79 |
-| GPT-4o          |      79/79 |            79/79 |
-| PaddleOCR-VL    |      79/79 |        **52/79** |
+<div class="caption">A table from a drug coverage policy. The headers became 0, 1 and 2.</div>
 
-PaddleOCR-VL joined labels and values, such as `OCEAN VESSEL / VOYAGEMERIDIAN LABREA`. It read the characters and lost the schema. This was one page with one run per engine, so it doesn't rank the other two.
+Three columns, three rows, and nothing in the wrong place. But the column names are gone, so nothing says that `Q5129` is a billing code. A search for "billing code for Vegzelma" has no header to match.
 
-## Turn both into a spec file
+## Right schema, lost layout
 
-A spec file stores the layout and the schema of one table: cells, headers, boxes on the page, and a fingerprint of the PDF. Code reads it, so no model is needed the next time.
+Financial tables have the opposite problem. In Microsoft's 2026 annual report, "Less than 12 Months" stands above two columns, "Fair Value" and "Unrealized Losses". Flatten it, and there are two columns called "Unrealized Losses" with no way to tell them apart.
+
+The layout has the answer: a thin printed rule under the group shows which columns it covers. Code can read that rule and name the column "Less than 12 Months Unrealized Losses".
+
+## Store both in a spec file
+
+A spec file holds one table: its cells, merged cells, headers, the boxes on the page, and a fingerprint of the PDF. The next time, code builds the table from the spec and no model is needed.
 
 On three annual reports with 210 tables:
 
@@ -47,16 +46,18 @@ On three annual reports with 210 tables:
 
 Before the spec files, 99 tables went to a model.
 
-## Check both afterwards
+## Check them separately
 
-| Check             | Catches                                              |
-| ----------------- | ---------------------------------------------------- |
-| Words and numbers | A value that is missing, changed or added            |
-| Columns           | A number that is right but stands in the wrong place |
+| Check   | Question                                              | Catches                                              |
+| ------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| Words   | Is every word and number of the PDF there, unchanged? | A value that is missing, changed or invented         |
+| Columns | Does each number stand under its own header?          | A number that is right but stands in the wrong place |
 
-In 43 tables these two checks caught every mistake planted on purpose: changed digits, swapped numbers, shifted headers, an invented note, a dropped row. They need the PDF's own text, so a scanned table still goes to a person.
+One check isn't enough. Swap two numbers in a row, and the word check still passes, because every number is there.
 
-[The code](https://github.com/dougc333/geha/tree/main/temporal_crawler) · [Forms](https://github.com/dougc333/geha/tree/main/PDF_processing/bill_lading)
+In 43 tables the two together caught every mistake planted on purpose: changed digits, swapped numbers, shifted headers, an invented note, a dropped row. They need the PDF's own text, so a scanned table still goes to a person.
+
+[The code](https://github.com/dougc333/geha/tree/main/temporal_crawler) · [The same split on a form]({% link _projects/9_agentic_ocr_schema_error.md %})
 
 {% assign more = site.posts | where: "topic", "schema_layout" %}
 {% if more.size > 0 %}
