@@ -72,6 +72,8 @@ def with_notes(cell, notes, page):
 
 The first part works today, in the **Guide Footnotes** tab. The replacement isn't connected to the chunks yet, and none of the ten guides has been approved.
 
+How one policy is extracted, with two tools and a check: [the deep dive]({% link _projects/9_agentic_policy_extraction.md %}).
+
 ## 3. Cut it into chunks
 
 | Strategy                | How it cuts                                                            | Weak point                    |
