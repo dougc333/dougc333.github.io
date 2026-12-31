@@ -40,6 +40,7 @@ A series on turning health plan documents into reliable data, from raw files to 
 ## Agent harnesses
 
 - [BrowserGym × DeepSeek]({% link _projects/4_BrowserGym.md %}): a language model drives a real Chromium browser through the MiniWoB++ tasks. It solved 29 of 37 recorded episodes, and the write-up explains the failures.
+- [Why agents invent filenames]({% link _projects/5_agent_hallucinations.md %}): an agent reported a file that never existed. The run is replayed from the same context with Qwen3-32B and DeepSeek V4 Flash.
 
 ## Reinforcement learning
 
