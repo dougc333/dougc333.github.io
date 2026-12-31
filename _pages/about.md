@@ -53,6 +53,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [BOL block layout, schema extraction and LLM as judge: 100% on each cell]({% link _projects/9_agentic_bol_judge.md %})
 - [United reader error: 100% on known forms, 59% on new ones]({% link _projects/9_agentic_united_reader.md %})
 - [LLM PDF to HTML conversion]({% link _projects/9_agentic_pdf_to_html.md %})
+- [Self-improving agents: from -11 to 11 without training the model]({% link _projects/9_agentic_self_improving.md %})
 
 ## Data pipelines
 
