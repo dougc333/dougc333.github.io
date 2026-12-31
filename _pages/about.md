@@ -48,6 +48,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Table parsing errors when tables cross page boundaries]({% link _projects/9_agentic_page_breaks.md %})
 - [GEHA case study: ingestion pipeline]({% link _projects/9_agentic_geha_pipeline.md %})
 - [Deep dive into GEHA policy extraction]({% link _projects/9_agentic_policy_extraction.md %})
+- [Fixing Unstructured parsing errors]({% link _projects/9_agentic_unstructured_errors.md %})
 
 ## Data pipelines
 
