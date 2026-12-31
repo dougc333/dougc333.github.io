@@ -41,7 +41,7 @@ The two Docling times are estimates. The speeds were measured on other pages:
 - **Colab L4:** 70,450 pages with tables took 7.5 hours, or 2.6 pages a second. Simple pages reached 8.1. Directory and drug list pages are dense and were the slowest, at 1.5 to 2.2, so that is the speed used here.
 - **Mac:** 1,329 pages.
 
-The GPU cuts the time by about a third to a half, and plain code is still 40 times faster or more. Docling's text would also need our rules afterwards to turn it into providers.
+The GPU cuts the time by about a third to a half, and plain code is still about 40 to 60 times faster. Docling's text would also need our rules afterwards to turn it into providers.
 
 ## Passing the checks didn't mean correct
 
