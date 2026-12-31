@@ -52,6 +52,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Unstructured parsing error in a chart, fixed by specifying the layout]({% link _projects/9_agentic_chart_layout.md %})
 - [BOL block layout, schema extraction and LLM as judge: 100% on each cell]({% link _projects/9_agentic_bol_judge.md %})
 - [United reader error: 100% on known forms, 59% on new ones]({% link _projects/9_agentic_united_reader.md %})
+- [LLM PDF to HTML conversion]({% link _projects/9_agentic_pdf_to_html.md %})
 
 ## Data pipelines
 
