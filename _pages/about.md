@@ -45,6 +45,16 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Why and how to build your own harness]({% link _projects/9_agentic_own_harness.md %})
 - [How to visualize and review the Lean states of your policy document]({% link _projects/9_agentic_lean_review.md %})
 - [How to specify layout and schema for PDF pages with embedded text and tables, without LLMs]({% link _projects/9_agentic_pdf_specs.md %})
+- [Table parsing errors when tables cross page boundaries]({% link _projects/9_agentic_page_breaks.md %})
+- [GEHA case study: ingestion pipeline]({% link _projects/9_agentic_geha_pipeline.md %})
+- [Deep dive into GEHA policy extraction]({% link _projects/9_agentic_policy_extraction.md %})
+- [Fixing Unstructured parsing errors]({% link _projects/9_agentic_unstructured_errors.md %})
+- [Unstructured parsing error in a chart, fixed by specifying the layout]({% link _projects/9_agentic_chart_layout.md %})
+- [BOL block layout, schema extraction and LLM as judge: 100% on each cell]({% link _projects/9_agentic_bol_judge.md %})
+- [United reader error: 100% on known forms, 59% on new ones]({% link _projects/9_agentic_united_reader.md %})
+- [LLM PDF to HTML conversion]({% link _projects/9_agentic_pdf_to_html.md %})
+- [Self-improving agents: from -11 to 11 without training the model]({% link _projects/9_agentic_self_improving.md %})
+- [Bounding boxes, automatic and manual: from a box to an approved table]({% link _projects/9_agentic_box_to_table.md %})
 
 ## Data pipelines
 
