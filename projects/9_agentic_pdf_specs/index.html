@@ -136,11 +136,26 @@ ninja.data = [{
           description: "4,429 public UnitedHealthcare PDFs with 544,590 pages. Plain code read 79% of the unique pages, and the checks went wrong more often than the reading.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_500k_pages/";
+            },},{id: "projects-bol-block-layout-schema-extraction-and-llm-as-judge-100-on-each-cell",
+          title: 'BOL Block Layout, Schema Extraction and LLM as Judge: 100% on Each Cell...',
+          description: "Cut the form into 8 blocks and 31 cells, read one cell at a time, and let a second model compare the result with the page.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_bol_judge/";
             },},{id: "projects-automating-bounding-box-detection-with-llms",
           title: 'Automating Bounding Box Detection with LLMs',
           description: "Three ways to get boxes around tables and figures without drawing them by hand, and a check that needs no model.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_bounding_boxes/";
+            },},{id: "projects-bounding-boxes-automatic-and-manual-from-a-box-to-an-approved-table",
+          title: 'Bounding Boxes, Automatic and Manual: From a Box to an Approved Table',
+          description: "Draw a box or let a model do it, write down what the chart says, turn it into a table, and approve it.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_box_to_table/";
+            },},{id: "projects-unstructured-parsing-error-in-a-chart-fixed-by-specifying-the-layout",
+          title: 'Unstructured Parsing Error in a Chart, Fixed by Specifying the Layout',
+          description: "The parser read every number of two pie charts and lost what they mean. A small layout file brings it back.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_chart_layout/";
             },},{id: "projects-case-study-dealroom-a-hard-benchmark-and-a-poor-tuning-target",
           title: 'Case Study: Dealroom, a Hard Benchmark and a Poor Tuning Target',
           description: "Twelve data rooms with long answer keys. A score tells you how good a report is, and almost nothing about what to change.",
@@ -161,6 +176,11 @@ ninja.data = [{
           description: "Usually not first. On 370 questions, a reranker used as it comes gained more than fine-tuning an embedding model did in a small test.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_finetuning_retrieval/";
+            },},{id: "projects-geha-case-study-ingestion-pipeline",
+          title: 'GEHA Case Study: Ingestion Pipeline',
+          description: "108 insurance PDFs from download to reviewed: bronze, silver and gold, and what each step checks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_geha_pipeline/";
             },},{id: "projects-hard-guardrails-and-lean-for-policy-documents",
           title: 'Hard Guardrails and Lean for Policy Documents',
           description: "Eligibility rules from a dental plan brochure, written in Lean 4 and proved to match the checker that a chatbot runs.",
@@ -191,11 +211,26 @@ ninja.data = [{
           description: "The harness decides what the model sees and what happens to its answer. Most agent failures we traced were in that part, not in the model.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_own_harness/";
+            },},{id: "projects-table-parsing-errors-when-tables-cross-page-boundaries",
+          title: 'Table Parsing Errors When Tables Cross Page Boundaries',
+          description: "The second half of the table has no header, so its columns become 0, 1 and 2. The fix is in postprocessing.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_page_breaks/";
             },},{id: "projects-how-to-specify-layout-and-schema-for-pdf-pages-with-embedded-text-and-tables-without-llms",
           title: 'How to Specify Layout and Schema for PDF Pages with Embedded Text and...',
           description: "The PDF already stores every word and its place. Two kinds of spec file turn that into tables and records.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_pdf_specs/";
+            },},{id: "projects-llm-pdf-to-html-conversion",
+          title: 'LLM PDF to HTML Conversion',
+          description: "Three ways to turn a PDF page into HTML, when a model is worth it, and the empty table that passed every check.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_pdf_to_html/";
+            },},{id: "projects-deep-dive-into-geha-policy-extraction",
+          title: 'Deep Dive into GEHA Policy Extraction',
+          description: "One drug policy, two extractors, a JSON file you can query with SQL, and a harness that rebuilds it without an LLM.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_policy_extraction/";
             },},{id: "projects-policy-documents-as-state-machines-not-chunks",
           title: 'Policy Documents as State Machines, Not Chunks',
           description: "Some documents are read and some are followed. Enrollment rules are steps with conditions, so they go into a state machine, not a vector database.",
@@ -221,6 +256,21 @@ ninja.data = [{
           description: "Layout says where things are, schema says what they mean. A table can have a perfect layout and still be useless.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_schema_layout/";
+            },},{id: "projects-self-improving-agents-from-11-to-11-without-training-the-model",
+          title: 'Self-Improving Agents: From -11 to 11 Without Training the Model',
+          description: "An agent that hunts for claims fraud learns ten lessons from its mistakes. A test decides whether they stay.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_self_improving/";
+            },},{id: "projects-united-reader-error-100-on-known-forms-59-on-new-ones",
+          title: 'United Reader Error: 100% on Known Forms, 59% on New Ones',
+          description: "A form reader looked finished. Then it met three forms it had never seen, one of them from UnitedHealthcare.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_united_reader/";
+            },},{id: "projects-fixing-unstructured-parsing-errors",
+          title: 'Fixing Unstructured Parsing Errors',
+          description: "Unstructured read every character of a bill of lading and lost the rows. The fix runs after the parser and needs no model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_unstructured_errors/";
             },},{
         id: 'social-github',
         title: 'GitHub',
