@@ -49,6 +49,9 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [GEHA case study: ingestion pipeline]({% link _projects/9_agentic_geha_pipeline.md %})
 - [Deep dive into GEHA policy extraction]({% link _projects/9_agentic_policy_extraction.md %})
 - [Fixing Unstructured parsing errors]({% link _projects/9_agentic_unstructured_errors.md %})
+- [Unstructured parsing error in a chart, fixed by specifying the layout]({% link _projects/9_agentic_chart_layout.md %})
+- [BOL block layout, schema extraction and LLM as judge: 100% on each cell]({% link _projects/9_agentic_bol_judge.md %})
+- [United reader error: 100% on known forms, 59% on new ones]({% link _projects/9_agentic_united_reader.md %})
 
 ## Data pipelines
 
