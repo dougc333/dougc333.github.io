@@ -34,7 +34,7 @@ The rate tables show why checking everything is worth it. A test of 41,947 ZIP c
 
 ## What Lean doesn't check
 
-- **Whether the rules were copied right.** Lean proves that the checker matches the rules as written. A person still compares each rule with the brochure.
+- **Whether the rules were copied right.** Lean proves that the checker matches the rules as written. A person still compares each rule with the brochure, and [a review page]({% link _projects/9_agentic_lean_review.md %}) makes that quick.
 - **Whether the chatbot understood the member.** In 336 test chats about life events, 12 answers were wrong, all from three stories. The mistake was in reading the message, before any rule applied.
 
 So the model only turns words into facts. The rules decide.

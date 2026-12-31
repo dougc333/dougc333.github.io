@@ -42,6 +42,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Generating dev and test sets with an LLM]({% link _projects/9_agentic_dev_test_sets.md %})
 - [Replacing LLM calls with deterministic code]({% link _projects/9_agentic_deterministic_code.md %})
 - [Why and how to build your own harness]({% link _projects/9_agentic_own_harness.md %})
+- [How to visualize and review the Lean states of your policy document]({% link _projects/9_agentic_lean_review.md %})
 
 ## Data pipelines
 
