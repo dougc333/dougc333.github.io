@@ -248,11 +248,21 @@ ninja.data = [{
           description: "Eligibility rules from a dental plan brochure, written in Lean 4 and proved to match the checker that a chatbot runs.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_lean_guardrails/";
+            },},{id: "projects-how-to-visualize-and-review-the-lean-states-of-your-policy-document",
+          title: 'How to Visualize and Review the Lean States of Your Policy Document',
+          description: "5,987 states on one screen, grouped under 25 rules, each next to the highlighted words of the brochure.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_lean_review/";
             },},{id: "projects-multi-hop-email-search-vs-beam-search-and-mcts",
           title: 'Multi-Hop Email Search vs Beam Search and MCTS',
           description: "One trail of three searches, several trails at once, or a tree that learns where to look. Measured on 201 facts, they are closer than expected.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_multihop_search/";
+            },},{id: "projects-ocr-forms-schema-error-example-in-bol-with-paddlepaddle-ocr",
+          title: 'OCR Forms Schema Error: Example in BOL with PaddlePaddle OCR',
+          description: "PaddleOCR-VL read every character of a bill of lading, and still got only 52 of 79 fields right.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_ocr_schema_error/";
             },},{id: "projects-ingesting-word-excel-and-powerpoint-files",
           title: 'Ingesting Word, Excel and PowerPoint Files',
           description: "They are zip files of XML, so read the XML. Converting them to PDF or plain text throws away what you need most.",
@@ -263,6 +273,11 @@ ninja.data = [{
           description: "The harness decides what the model sees and what happens to its answer. Most agent failures we traced were in that part, not in the model.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_own_harness/";
+            },},{id: "projects-how-to-specify-layout-and-schema-for-pdf-pages-with-embedded-text-and-tables-without-llms",
+          title: 'How to Specify Layout and Schema for PDF Pages with Embedded Text and...',
+          description: "The PDF already stores every word and its place. Two kinds of spec file turn that into tables and records.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_pdf_specs/";
             },},{id: "projects-policy-documents-as-state-machines-not-chunks",
           title: 'Policy Documents as State Machines, Not Chunks',
           description: "Some documents are read and some are followed. Enrollment rules are steps with conditions, so they go into a state machine, not a vector database.",
@@ -285,7 +300,7 @@ ninja.data = [{
               window.location.href = "/projects/9_agentic_recursive_boxes/";
             },},{id: "projects-schema-and-layout-in-document-understanding",
           title: 'Schema and Layout in Document Understanding',
-          description: "Layout says where things are, schema says what they mean. Give both to the model, and check both afterwards.",
+          description: "Layout says where things are, schema says what they mean. A table can have a perfect layout and still be useless.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_agentic_schema_layout/";
             },},{
