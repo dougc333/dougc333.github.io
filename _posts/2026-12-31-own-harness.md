@@ -1,4 +1,5 @@
 ---
+published: false # delete this line when the post is ready
 layout: post
 title: "Why and How to Build Your Own Harness: Details"
 date: 2026-12-31

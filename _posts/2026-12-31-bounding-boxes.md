@@ -1,4 +1,5 @@
 ---
+published: false # delete this line when the post is ready
 layout: post
 title: "Automating Bounding Box Detection with LLMs: Details"
 date: 2026-12-31

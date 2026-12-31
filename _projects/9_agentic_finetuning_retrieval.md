@@ -26,14 +26,15 @@ The bigger models were slower and not better. A reranker can only sort what the 
 
 ## Embedding models as they come
 
-| Search               | Top 10 | Top 100 |
-| -------------------- | -----: | ------: |
-| BM25                 |    65% |     81% |
-| Qwen3-Embedding-0.6B |    58% |     81% |
-| bge-m3               |    60% |     79% |
-| all-MiniLM-L6-v2     |    44% |     68% |
+| Search                       |  Top 10 | Top 100 |
+| ---------------------------- | ------: | ------: |
+| BM25                         |     65% |     81% |
+| **BM25 and bge-m3 combined** | **68%** | **85%** |
+| Qwen3-Embedding-0.6B         |     58% |     81% |
+| bge-m3                       |     60% |     79% |
+| all-MiniLM-L6-v2             |     44% |     68% |
 
-None of them beat plain keyword search alone. The right passages were matched by words, which favors BM25 a little.
+None of them beat plain keyword search alone. Combined with it, bge-m3 did, again without any training. The right passages were matched by words, which favors BM25 a little.
 
 ## What fine-tuning gained
 
