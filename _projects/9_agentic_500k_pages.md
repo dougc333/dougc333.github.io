@@ -28,7 +28,20 @@ Three layouts cover 99.8% of the directory pages, so code can read them. At the 
 | Join the entries into providers        | 642,386 providers         |      13 minutes |
 | Build the search index                 | 1,415,724 entries         | under 3 minutes |
 
-Docling on the same Mac would need an estimated 4 days for the reading step.
+### The same pages with Docling
+
+| Reader for the 358,728 pages  | Pages a second |            Time |
+| ----------------------------- | -------------: | --------------: |
+| **Plain code, one Mac**       |             87 |  **69 minutes** |
+| Docling, one Colab L4 GPU     |     1.5 to 2.2 | **2 to 3 days** |
+| Docling, the same Mac, no GPU |        about 1 |      **4 days** |
+
+The two Docling times are estimates. The speeds were measured on other pages:
+
+- **Colab L4:** 70,450 pages with tables took 7.5 hours, or 2.6 pages a second. Simple pages reached 8.1. Directory and drug list pages are dense and were the slowest, at 1.5 to 2.2, so that is the speed used here.
+- **Mac:** 1,329 pages.
+
+The GPU cuts the time by about a third to a half, and plain code is still 40 times faster or more. Docling's text would also need our rules afterwards to turn it into providers.
 
 ## Passing the checks didn't mean correct
 
