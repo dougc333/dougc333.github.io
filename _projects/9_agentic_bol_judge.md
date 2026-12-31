@@ -29,7 +29,13 @@ The layout file gives every cell a name and a place. The schema says what belong
 | `booking_ref`  | Three letters and seven digits |
 | `notify_party` | Name, address, phone and email |
 
-The model gets the picture of a block and then of each cell, with the names of the cells. It returns one text for each name. It can't put the booking number under the shipper, because it is asked for the booking number.
+The model gets the picture of a block and then of each cell, with the names of the cells. It returns one text for each name. It is asked for the booking number by name, so the number doesn't end up under the shipper.
+
+{% include figure.liquid path="assets/img/agentic/bol-block-2-read.png" title="Block 2 and the text that was read for each of its eight cells" class="img-fluid rounded z-depth-1" zoomable=true %}
+
+<div class="caption">Block 2 after reading. Each name in brackets is a cell, with the text that belongs to it.</div>
+
+This is the hardest block for a parser that reads line by line. "Fresh Fruit Importers B.V." is there twice, with the same address. Only the cell tells you which one is the consignee, with a phone number in the US, and which one is the notify party, with a number in the Netherlands.
 
 ## 3. Score each cell
 

@@ -40,6 +40,23 @@ Here you can guess, because the numbers happen to be in the same order as the an
 
 It found the chart and lost it again. More tries aren't a method.
 
+### Who wrote what
+
+{% include figure.liquid path="assets/img/agentic/chart-spec-evidence.png" title="A table with the two kinds of files: the spec from the model and the evidence from the PDF" class="img-fluid rounded z-depth-1" zoomable=true %}
+
+<div class="caption">Each try left two files: what the model claims, and what the PDF has in that box.</div>
+
+The model (gemini-4-argon) writes the spec. PyMuPDF, a plain PDF library, takes the words out of the same box. Put them side by side for this chart, which has nine percentages:
+
+| Try | What the PDF has in the model's box     | Percentages found, of 9 |
+| --- | --------------------------------------- | ----------------------: |
+| 1   | A paragraph that happens to mention 57% |                       1 |
+| 2   | The question, the bars and the labels   |                   **9** |
+| 3   | A piece of the introduction             |                       0 |
+| 4   | The same piece                          |                       0 |
+
+The surprise: the model read **all nine numbers correctly in every try**. Only the box was wrong. So if you check the numbers by eye, everything looks fine. The evidence file is what shows that the model is pointing at the wrong place, and a few lines of code can compare the two and keep try 2.
+
 ## The fix: write the layout down
 
 The figure gets a small file. It says where the chart is, what kind it is, and which color is which answer:
@@ -84,9 +101,9 @@ Then code does the rest, without a model:
 
 ## What the check can't see
 
-The numbers must be in the box. The check doesn't know if they are on the right **answer**. Swap 66 and 34 in the file, and both are still printed there. So a person has to look at the pairs once, next to the page.
+The numbers must be in the box. The evidence is the truth about the **text** in the box, and not about what a color means. The check doesn't know if the numbers are on the right **answer**. Swap 66 and 34 in the file, and both are still printed there. So a person has to look at the pairs once, next to the page.
 
-The files also have to be written. Here Claude wrote them, once. That pays off for a report you will process again. For one chart that you read once, look at the picture.
+The files also have to be written. For this report Claude wrote them, once, and code checked them. That pays off for a report you will process again. For one chart that you read once, look at the picture.
 
 [The layout files](https://github.com/dougc333/geha/tree/main/bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs) · [The same parser on a form]({% link _projects/9_agentic_unstructured_errors.md %}) · [Automating the boxes]({% link _projects/9_agentic_bounding_boxes.md %})
 
