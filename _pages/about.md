@@ -45,6 +45,7 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Why and how to build your own harness]({% link _projects/9_agentic_own_harness.md %})
 - [How to visualize and review the Lean states of your policy document]({% link _projects/9_agentic_lean_review.md %})
 - [How to specify layout and schema for PDF pages with embedded text and tables, without LLMs]({% link _projects/9_agentic_pdf_specs.md %})
+- [Table parsing errors when tables cross page boundaries]({% link _projects/9_agentic_page_breaks.md %})
 
 ## Data pipelines
 
