@@ -5,7 +5,7 @@ permalink: /projects/
 description: Engineering Writeups, Architectures, benchmarks
 nav: true
 nav_order: 1
-display_categories: [data pipelines, agent harnesses, reinforcement learning, course work]
+display_categories: [data pipelines, agent harnesses, reinforcement learning, Deep Learning, React/TS]
 horizontal: false
 ---
 
