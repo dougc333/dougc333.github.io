@@ -1,0 +1,232 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Why and How to Build Your Own Harness | Doug Chang </title> <meta name="author" content="Doug Chang"> <meta name="description" content="The harness decides what the model sees and what happens to its answer. Most agent failures we traced were in that part, not in the model."> <meta name="keywords" content="portfolio, data pipelines, document extraction, agents, reinforcement learning"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dougc333.github.io/projects/9_agentic_own_harness/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Doug Chang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Why and How to Build Your Own Harness</h1> <p class="post-description">The harness decides what the model sees and what happens to its answer. Most agent failures we traced were in that part, not in the model.</p> </header> <article> <p>A harness is everything around the model: it builds the context, runs the tools, shortens the chat, and decides when the agent is done. A framework gives you one in ten lines. Then something goes wrong, and you need to know what the model saw.</p> <h2 id="four-failures-that-looked-like-the-model">Four failures that looked like the model</h2> <table> <thead> <tr> <th>What it looked like</th> <th>What it was</th> </tr> </thead> <tbody> <tr> <td>The agent invented a file</td> <td>The harness lost the task when it shortened the chat</td> </tr> <tr> <td>The model gave an empty answer</td> <td>It had asked for a tool, in a field the harness didn’t read</td> </tr> <tr> <td>The model gave up early</td> <td>It closed its tool call with its own tag, and that was taken as the final answer</td> </tr> <tr> <td>The agent said there were no such records</td> <td>A made-up filter returned 0 rows, with no hint that the value doesn’t exist</td> </tr> </tbody> </table> <p>None of them gave an error. A better model made them rarer and fixed none of them. <a href="/projects/5_agent_hallucinations/">The traces</a>.</p> <p>Frameworks have the same gaps. In a test of deepagents, the real filenames were gone in 26 of 26 calls after its Python version shortened the chat. A few lines that pin the names brought back all 26. The test used a stand-in model whose summary left them out, so it shows what happens when the summary fails.</p> <h2 id="why-your-own">Why your own</h2> <ul> <li> <strong>You can see the context.</strong> Save the exact messages of every call. Without that you are guessing.</li> <li> <strong>You know what must not be lost.</strong> Filenames in one job, ZIP codes in another. A general framework can’t know.</li> <li> <strong>You can replay a failure.</strong> Save the context, run that step again, and measure the fix.</li> <li> <strong>You can put the checks in.</strong> Refuse a finding whose quote isn’t in its file.</li> </ul> <h2 id="how-a-small-loop">How: a small loop</h2> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">messages</span> <span class="o">=</span> <span class="p">[</span><span class="n">system</span><span class="p">,</span> <span class="n">task</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">MAX_STEPS</span><span class="p">):</span>
+    <span class="n">messages</span> <span class="o">=</span> <span class="nf">shorten</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="p">[</span><span class="n">task</span><span class="p">,</span> <span class="n">names_seen</span><span class="p">])</span>   <span class="c1"># the task never goes away
+</span>    <span class="nf">save</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>                                          <span class="c1"># exactly what the model gets
+</span>    <span class="n">reply</span> <span class="o">=</span> <span class="nf">model</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="n">TOOLS</span><span class="p">)</span>                    <span class="c1"># the API's own tool calls
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">reply</span><span class="p">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="nf">check</span><span class="p">(</span><span class="n">reply</span><span class="p">,</span> <span class="n">tool_log</span><span class="p">)</span>                   <span class="c1"># files opened? queries run?
+</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">reply</span>
+        <span class="n">messages</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">problems</span><span class="p">)</span>
+        <span class="k">continue</span>
+    <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="n">reply</span><span class="p">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="n">messages</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="nf">run</span><span class="p">(</span><span class="n">call</span><span class="p">))</span>                          <span class="c1"># errors include the real names
+</span></code></pre></div></div> <p>Build it in this order:</p> <ol> <li>The loop, with every call saved.</li> <li>Tools whose errors help: return the closest real names, and the real values when a filter finds nothing.</li> <li>Shortening, tested by forcing it with a tiny limit and a summary that forgets everything.</li> <li>A check of the final report against the tool calls.</li> <li>Limits on steps, time and cost.</li> </ol> <h2 id="when-not-to">When not to</h2> <p>Use a framework while you are finding out whether the task works at all, or when chats are short. Parallel agents, long pauses and approvals are a lot of work to build, and <a href="https://temporal.io/" rel="external nofollow noopener" target="_blank">Temporal</a> or a framework does them well. The part to own is small: what goes into the context, and what you accept back.</p> <p><a href="https://github.com/dougc333/dealroom/tree/main/dealroom_harness" rel="external nofollow noopener" target="_blank">The dealroom harness</a></p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Doug Chang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-projects",
+          title: "projects",
+          description: "Engineering Writeups, Architectures, benchmarks",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "The code behind the projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "projects-data-pipeline-part-1-directory-structure-and-promotion-gates",
+          title: 'Data Pipeline Part 1: Directory Structure and Promotion gates.',
+          description: "Building an immutable, SHA-256 content-addressed directory structure with promotion gates for downstream Search, MCP Servers, tools and agentic apps. This prevents lost metadata, corruption of source data, less adminstrative burden for version control by establishing all runs to be saved. Promotion gates after review is the gold medal. Bronze is the downloaded source file, the original provided data. Silver is processed data ready for LLM as a judge review or human review.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part1_dirstructure/";
+            },},{id: "projects-data-pipeline-part-2-pre-ingestion-analysis-amp-deduplication",
+          title: 'Data Pipeline Part 2: Pre-Ingestion Analysis &amp;amp; Deduplication',
+          description: "Pareto concentration, 5-tier whole-file duplicate detection, shingling/MinHash, download provenance, and LPT workflow scheduling",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part2_analysis/";
+            },},{id: "projects-data-pipeline-table-ingestion-part-3-llm-table-parsing-and-spec-files",
+          title: 'Data Pipeline Table Ingestion Part 3: LLM Table parsing and spec files',
+          description: "A PDF image sent to a LLM for table extraction requires a layout context and schema context to reduce hallucination. Replace LLM calls with python harness code and spec files for reproducibility.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part3_tables/";
+            },},{id: "projects-data-pipeline-part-4-llm-figure-parsing",
+          title: 'Data Pipeline Part 4: LLM Figure Parsing',
+          description: "Figures are histograms, line charts, pie charts, any figure which conveys information. The suprising find is figure can be converted to tables.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part4_figures/";
+            },},{id: "projects-data-pipeline-part-5-forms",
+          title: 'Data Pipeline Part 5: Forms',
+          description: "Forms",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part5_figurespart2/";
+            },},{id: "projects-data-pipeline-part-4-llm-form-parsing",
+          title: 'Data Pipeline Part 4: LLM Form Parsing',
+          description: "Parsing of Forms using LLM requests/responses.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart1/";
+            },},{id: "projects-data-pipeline-part-6-2-verification-audit-trails-amp-rag-indexing",
+          title: 'Data Pipeline Part 6_2: Verification, Audit Trails &amp;amp; RAG Indexing',
+          description: "Deterministic QC gates, security/PII governance, signed promotion manifests, and read-only delivery to downstream RAG &amp; MCP apps",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part6_formspart2/";
+            },},{id: "projects-data-pipeline-part-7-extracting-word-powerpoint-and-excel-files",
+          title: 'Data Pipeline Part 7: Extracting Word, PowerPoint and Excel Files',
+          description: "Extract Word, PowerPoint and Excel files as XML instead of flattening them to text like a PDF, which preserves the reading order",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_datapipeline_part7_doc_pptx_xlsx/";
+            },},{id: "projects-browsergym-deepseek-automating-miniwob-and-webarena",
+          title: 'BrowserGym × DeepSeek: Automating MiniWoB++ and WebArena',
+          description: "Setting up DeepSeek V4.1 Flash as a vision-grounded RL browser controller over MiniWoB++ and WebArena, with step-by-step Chromium execution sequences and trajectory-to-BC export",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_BrowserGym/";
+            },},{id: "projects-why-agents-invent-filenames",
+          title: 'Why Agents Invent Filenames',
+          description: "An agent reported a file that never existed as a critical red flag. Replaying the run from the same context, with Qwen3-32B and DeepSeek V4 Flash, shows what the code caused and what the model did.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_agent_hallucinations/";
+            },},{id: "projects-pdf-routing-code-first-ocr-only-where-needed",
+          title: 'PDF Routing: Code First, OCR Only Where Needed',
+          description: "How 35 GEHA coverage-policy PDFs split into 33 that plain code reads and 2 that need OCR",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_pdf_routing/";
+            },},{id: "projects-cs224r-reinforcement-learning-notes",
+          title: 'CS224R: Reinforcement Learning Notes',
+          description: "Imitation learning, MuJoCo MPC, DQN, offline and goal-conditioned RL. Opens the README on GitHub.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_cs224r/";
+            },},{id: "projects-cs230-duplicate-question-detection",
+          title: 'CS230: Duplicate Question Detection',
+          description: "Deep learning course project, fall 2018: do two Quora questions ask the same thing? Siamese networks and deep bi-LSTMs, up to 83.4% test accuracy.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_cs230/";
+            },},{id: "projects-cs142-web-applications",
+          title: 'CS142: Web Applications',
+          description: "Projects 1 to 3 from spring 2020: CSS layout with flexbox, JavaScript, and a template processor, table and date picker without a framework. Opens the repo on GitHub.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_cs142/";
+            },},{id: "projects-case-study-ingesting-500k-pages-as-a-proxy-for-1m",
+          title: 'Case Study: Ingesting 500k Pages as a Proxy for 1M+',
+          description: "4,429 public UnitedHealthcare PDFs with 544,590 pages. Plain code read 79% of the unique pages, and the checks went wrong more often than the reading.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_500k_pages/";
+            },},{id: "projects-automating-bounding-box-detection-with-llms",
+          title: 'Automating Bounding Box Detection with LLMs',
+          description: "Three ways to get boxes around tables and figures without drawing them by hand, and a check that needs no model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_bounding_boxes/";
+            },},{id: "projects-case-study-dealroom-a-hard-benchmark-and-a-poor-tuning-target",
+          title: 'Case Study: Dealroom, a Hard Benchmark and a Poor Tuning Target',
+          description: "Twelve data rooms with long answer keys. A score tells you how good a report is, and almost nothing about what to change.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_dealroom_benchmark/";
+            },},{id: "projects-replacing-llm-calls-with-deterministic-code",
+          title: 'Replacing LLM Calls with Deterministic Code',
+          description: "A pipeline is run again and again. An LLM call may answer differently each time, so it can not be used to backfill.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_deterministic_code/";
+            },},{id: "projects-generating-dev-and-test-sets-with-an-llm",
+          title: 'Generating Dev and Test Sets with an LLM',
+          description: "Three ways to make questions with known answers, and how each one fools you.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_dev_test_sets/";
+            },},{id: "projects-fine-tuning-embeddings-and-rerankers-is-it-worth-it",
+          title: 'Fine-Tuning Embeddings and Rerankers: Is It Worth It?',
+          description: "Usually not first. On 370 questions, a reranker used as it comes gained more than fine-tuning an embedding model did in a small test.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_finetuning_retrieval/";
+            },},{id: "projects-hard-guardrails-and-lean-for-policy-documents",
+          title: 'Hard Guardrails and Lean for Policy Documents',
+          description: "Eligibility rules from a dental plan brochure, written in Lean 4 and proved to match the checker that a chatbot runs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_lean_guardrails/";
+            },},{id: "projects-multi-hop-email-search-vs-beam-search-and-mcts",
+          title: 'Multi-Hop Email Search vs Beam Search and MCTS',
+          description: "One trail of three searches, several trails at once, or a tree that learns where to look. Measured on 201 facts, they are closer than expected.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_multihop_search/";
+            },},{id: "projects-ingesting-word-excel-and-powerpoint-files",
+          title: 'Ingesting Word, Excel and PowerPoint Files',
+          description: "They are zip files of XML, so read the XML. Converting them to PDF or plain text throws away what you need most.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_office_formats/";
+            },},{id: "projects-why-and-how-to-build-your-own-harness",
+          title: 'Why and How to Build Your Own Harness',
+          description: "The harness decides what the model sees and what happens to its answer. Most agent failures we traced were in that part, not in the model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_own_harness/";
+            },},{id: "projects-policy-documents-as-state-machines-not-chunks",
+          title: 'Policy Documents as State Machines, Not Chunks',
+          description: "Some documents are read and some are followed. Enrollment rules are steps with conditions, so they go into a state machine, not a vector database.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_policy_state_machines/";
+            },},{id: "projects-prompt-guardrails-to-prevent-hallucination",
+          title: 'Prompt Guardrails to Prevent Hallucination',
+          description: "What an instruction in the prompt stopped, what it did not stop, and which checks belong in code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_prompt_guardrails/";
+            },},{id: "projects-the-three-rag-pipeline-errors",
+          title: 'The Three RAG Pipeline Errors',
+          description: "Context error, context assembly error and answer completeness: which step lost the fact, and why the fix is different each time.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_rag_errors/";
+            },},{id: "projects-recursive-bounding-boxes-validating-layout-and-schema-with-llms",
+          title: 'Recursive Bounding Boxes: Validating Layout and Schema with LLMs',
+          description: "Page, block, cell: check the layout and the schema at each level, and repair only the part that failed.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_recursive_boxes/";
+            },},{id: "projects-schema-and-layout-in-document-understanding",
+          title: 'Schema and Layout in Document Understanding',
+          description: "Layout says where things are, schema says what they mean. Give both to the model, and check both afterwards.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_agentic_schema_layout/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/dougc333", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
