@@ -25,6 +25,17 @@ Read-only demos built from public GEHA health plan documents. They are not GEHA 
 - [Enrollment agent](https://dougc333.github.io/geha/enrollment-agent/): plays recorded chats about dental plan enrollment.
 - [Eligibility simulator](https://dougc333.github.io/geha/simulator/): checks who can enroll against rules written in Lean.
 
+## Agentic programming
+
+- [Prompt guardrails to prevent hallucination]({% link _projects/9_agentic_prompt_guardrails.md %})
+- [Hard guardrails and Lean for policy documents]({% link _projects/9_agentic_lean_guardrails.md %})
+- [Schema and layout in document understanding]({% link _projects/9_agentic_schema_layout.md %})
+- [Case study: ingesting 500k pages as a proxy for 1M+]({% link _projects/9_agentic_500k_pages.md %})
+- [Policy documents as state machines, not chunks]({% link _projects/9_agentic_policy_state_machines.md %})
+- [Automating bounding box detection with LLMs]({% link _projects/9_agentic_bounding_boxes.md %})
+- [Recursive bounding boxes: validating layout and schema]({% link _projects/9_agentic_recursive_boxes.md %})
+- [Fine-tuning embeddings and rerankers: is it worth it?]({% link _projects/9_agentic_finetuning_retrieval.md %})
+
 ## Data pipelines
 
 A series on turning health plan documents into reliable data, from raw files to search:
